@@ -74,7 +74,7 @@ function clientFromEnvironment(accessToken) {
 }
 /** Public domain availability search. Unauthenticated: no credential is sent. */
 async function searchDomains(domains) {
-    const base = (process.env.KMERHOSTING_DOMAIN_SEARCH_URL ?? "https://domain.kmerhosting.com").replace(/\/+$/, "");
+    const base = (process.env.KMERHOSTING_DOMAIN_SEARCH_URL ?? "https://api.kmerhosting.com").replace(/\/+$/, "");
     const query = new URLSearchParams({ domains: domains.map((domain) => domain.trim()).filter(Boolean).join(",") });
     const response = await fetch(`${base}/api/domain-search?${query}`, { headers: { Accept: "application/json" } });
     const text = await response.text();
