@@ -90,4 +90,4 @@ bun run build
 
 ## License
 
-Apache-2.0. KmerHosting trademarks are not granted by the license.
+KmerHosting MCP Server is free software under the [Apache License 2.0](LICENSE). KmerHosting trademarks are not granted by the license.
