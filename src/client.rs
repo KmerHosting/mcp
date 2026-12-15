@@ -156,6 +156,11 @@ impl Client {
         self.request(method, path, body, Some(key).filter(|k| !k.is_empty())).await
     }
 
+    /// A read sent with another method than GET (an operation that only computes, like a quote).
+    pub async fn read_with(&self, method: Method, path: &str, body: Option<Value>) -> Result<Payload> {
+        self.request(method, path, body, None).await
+    }
+
     async fn request(&self, method: Method, path: &str, body: Option<Value>, idempotency_key: Option<String>) -> Result<Payload> {
         let url = fetch_url(&format!("{}{}", self.base_url, path))?;
         let mut request = self

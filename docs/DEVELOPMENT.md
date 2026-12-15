@@ -77,6 +77,8 @@ The systemd units, the auto-deploy timer and the Nginx site are in [deploy/](../
 
 The server exposes account details and API activity (including operation routes and source IPv4s), service, domain/DNS, email hosting, shared hosting, complete public LXC management, and KVM management tools. `kmerhosting_domains_search` checks availability and price of 1 to 20 domain names through the public search service (no scope needed, 20 searches per minute per IP; override the service with `KMERHOSTING_DOMAIN_SEARCH_URL`). Mutations accept an optional `idempotencyKey`. Destructive, credential, terminal and subscription-changing tools require explicit confirmation; dangerous API scopes are additionally restricted by the key's IPv4 allowlist.
 
+`kmerhosting_operations_list`, `kmerhosting_operation_read` and `kmerhosting_operation_write` reach every customer operation of the API from `src/operations.json`, which `scripts/sync-operations.py` writes from the API's OpenAPI document (`python3 -I scripts/sync-operations.py https://api.kmerhosting.com/openapi.json src/operations.json`; CI runs it with `--check`). Public operations, PDF downloads and charge requests stay out. Purchases (`orders:write`) and irreversible changes need `confirm: true`.
+
 ## Security
 
 The API key is read only from the environment and is never returned by a tool or written to logs. Use a secret manager or the MCP client's protected environment configuration. Never place the key in source control or a client-side application.

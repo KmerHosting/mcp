@@ -1,7 +1,8 @@
-//! The 42 KmerHosting tools: their definitions, argument validation and handlers.
+//! The 45 KmerHosting tools: their definitions, argument validation and handlers.
 //!
-//! `tools.json` holds the `tools/list` entries exactly as the TypeScript server listed them (name,
-//! description and the JSON Schema zod generated). Each tool's argument validator is built from that
+//! `tools.json` holds the `tools/list` entries: the 42 tools exactly as the TypeScript server listed
+//! them (name, description and the JSON Schema zod generated), then the three tools that list and run
+//! every other operation of the API ([`crate::operations`]). Each tool's argument validator is built from that
 //! same JSON Schema, so the advertised schema and the validation cannot drift apart.
 
 use std::sync::LazyLock;
@@ -33,8 +34,9 @@ pub fn names() -> Vec<&'static str> {
     TOOLS.iter().filter_map(|tool| tool["name"].as_str()).collect()
 }
 
-/// The OAuth scopes advertised in discovery (`MCP_SUPPORTED_SCOPES`).
-pub const SUPPORTED_SCOPES: [&str; 23] = [
+/// The OAuth scopes advertised in discovery (`MCP_SUPPORTED_SCOPES`): the scopes the dashboard's
+/// OAuth server grants, in its order.
+pub const SUPPORTED_SCOPES: &[&str] = &[
     "account:read",
     "account:usage:read",
     "services:read",
@@ -57,6 +59,21 @@ pub const SUPPORTED_SCOPES: [&str; 23] = [
     "kvm:power:write",
     "kvm:snapshots:write",
     "kvm:subscription:write",
+    "account:write",
+    "support:read",
+    "support:write",
+    "billing:read",
+    "billing:write",
+    "orders:write",
+    "domains:transfer:write",
+    "email:credentials:write",
+    "hosting:write",
+    "hosting:credentials:write",
+    "reseller:read",
+    "reseller:write",
+    "affiliate:read",
+    "affiliate:write",
+    "affiliate:payouts:write",
     "offline_access",
 ];
 
@@ -369,6 +386,9 @@ async fn run(name: &str, args: &Value, context: &Context) -> Result<Payload> {
             api.mutate(Method::POST, &path, Some(body(&[("snapshotId", arg(args, "snapshotId"))])), k)
                 .await
         }
+        "kmerhosting_operations_list" => Ok(Some(crate::operations::list(args))),
+        "kmerhosting_operation_read" => crate::operations::run(api, false, args).await,
+        "kmerhosting_operation_write" => crate::operations::run(api, true, args).await,
         other => Err(ToolError::Message(format!("Tool {other} not found"))),
     }
 }
@@ -378,12 +398,28 @@ mod tests {
     use super::*;
 
     #[test]
-    fn lists_the_42_tools_in_order() {
+    fn lists_the_45_tools_in_order() {
         let names = names();
-        assert_eq!(names.len(), 42);
+        assert_eq!(names.len(), 45);
         assert_eq!(names[0], "kmerhosting_account_get");
         assert_eq!(names[41], "kmerhosting_kvm_snapshot_rollback");
-        assert_eq!(VALIDATORS.len(), 42);
+        assert_eq!(names[44], "kmerhosting_operation_write");
+        assert_eq!(VALIDATORS.len(), 45);
+    }
+
+    #[test]
+    fn the_operation_tools_offer_exactly_the_operations_they_run() {
+        let listed = |tool: &str| -> Vec<String> {
+            let schema = &TOOLS.iter().find(|t| t["name"] == tool).unwrap()["inputSchema"];
+            schema["properties"]["operation"]["enum"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|v| v.as_str().unwrap().to_string())
+                .collect()
+        };
+        assert_eq!(listed("kmerhosting_operation_read"), crate::operations::names(false));
+        assert_eq!(listed("kmerhosting_operation_write"), crate::operations::names(true));
     }
 
     #[test]

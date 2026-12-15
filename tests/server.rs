@@ -166,6 +166,10 @@ fn tool_arguments(name: &str) -> Value {
         "kmerhosting_kvm_snapshot_delete" | "kmerhosting_kvm_snapshot_rollback" => {
             json!({"serviceId": "vps-1", "snapshotId": "snapshot-1", "confirm": true})
         }
+        "kmerhosting_operation_read" => json!({"operation": "support.tickets.list", "input": {"status": "open"}}),
+        "kmerhosting_operation_write" => {
+            json!({"operation": "support.tickets.create", "input": {"subject": "DNS", "message": "Hello"}})
+        }
         _ => json!({}),
     }
 }
@@ -233,7 +237,7 @@ async fn serves_oauth_discovery_validates_users_exposes_all_tools_and_preserves_
         .iter()
         .map(|t| t["name"].as_str().unwrap())
         .collect();
-    assert_eq!(listed_names.len(), 42);
+    assert_eq!(listed_names.len(), 45);
     assert_eq!(listed_names, names());
 
     let tool_result = read_mcp_response(
@@ -289,6 +293,32 @@ async fn serves_oauth_discovery_validates_users_exposes_all_tools_and_preserves_
     .await;
     assert!(destructive["result"]["isError"] == true || !destructive["error"].is_null());
     assert_eq!(state.api_calls.lock().unwrap().len(), calls_before_destructive);
+
+    // A purchase paid from credit is refused until the user agreed (confirm=true).
+    let purchase = json!({"operation": "lxc.upgrade.purchase", "params": {"serviceId": "lxc-1"}, "input": {"targetPlan": "t2g"}});
+    let refused = read_mcp_response(
+        mcp_request(
+            &base,
+            json!({"jsonrpc": "2.0", "id": 6, "method": "tools/call", "params": {"name": "kmerhosting_operation_write", "arguments": purchase}}),
+        )
+        .await,
+    )
+    .await;
+    assert_eq!(refused["result"]["isError"], true);
+    assert!(refused["result"]["content"][0]["text"].as_str().unwrap().contains("confirm=true"));
+    assert_eq!(state.api_calls.lock().unwrap().len(), calls_before_destructive);
+    let mut confirmed = purchase.clone();
+    confirmed["confirm"] = json!(true);
+    let bought = read_mcp_response(
+        mcp_request(
+            &base,
+            json!({"jsonrpc": "2.0", "id": 7, "method": "tools/call", "params": {"name": "kmerhosting_operation_write", "arguments": confirmed}}),
+        )
+        .await,
+    )
+    .await;
+    assert_ne!(bought["result"]["isError"], true, "{bought}");
+    assert_eq!(state.api_calls.lock().unwrap().len(), calls_before_destructive + 1);
 }
 
 #[tokio::test]

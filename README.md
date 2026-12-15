@@ -20,8 +20,10 @@
 
 ---
 
-42 tools for account, services, domains and DNS, email, hosting, LXC and KVM, over stdio or
-Streamable HTTP, as one native binary with no runtime to install.
+45 tools for account, services, domains and DNS, email, hosting, LXC and KVM, over stdio or
+Streamable HTTP, as one native binary with no runtime to install. Three of them reach every
+operation of the API: `kmerhosting_operations_list`, `kmerhosting_operation_read` and
+`kmerhosting_operation_write`.
 
 ## Connect
 
@@ -51,7 +53,8 @@ cargo install --locked --git https://github.com/KmerHosting/mcp-rust
 ```
 
 Destructive, credential and subscription tools ask for explicit confirmation, and dangerous
-scopes follow the key's IPv4 allowlist.
+scopes follow the key's IPv4 allowlist. `kmerhosting_operation_write` needs `confirm: true` for
+anything paid from the account credit or that cannot be undone.
 
 ## Self-host
 
