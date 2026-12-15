@@ -1,0 +1,60 @@
+name: CI
+# Every push to main and every pull request, on ubuntu-24.04 only:
+#   rust    rustfmt, clippy (warnings are errors), unit tests, the TypeScript server's tests and the
+#           316 HTTP cases and 9 stdio sessions recorded from the TypeScript server, replayed against
+#           the binary; release build; offline smoke of the release binary; shellcheck of the scripts
+#   audit   RustSec advisories for Cargo.lock (cargo audit)
+# The remote integration test is opt-in (integration.yml); here it skips itself.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mcp-rust-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  rust:
+    name: Rust (fmt, clippy, tests, release build, smoke)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Formatting (cargo fmt)
+        run: cargo fmt --check
+      - name: Lints (cargo clippy)
+        run: cargo clippy --all-targets --all-features --locked -- -D warnings
+      - name: Unit tests, ported tests and TypeScript parity (cargo test)
+        run: cargo test --locked
+      - name: Release build
+        run: cargo build --release --locked
+      - name: Offline smoke of the release binary (HTTP and stdio)
+        run: scripts/local-smoke.sh target/release/kmerhosting-mcp
+      - name: Shell scripts (shellcheck)
+        run: shellcheck scripts/local-smoke.sh .github/scripts/smoke.sh deploy/mcp.kmerhosting.com-deploy
+
+  audit:
+    name: Dependency audit (cargo audit)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-audit
+      - name: RustSec advisories
+        run: cargo audit --deny warnings

@@ -1,0 +1,33 @@
+name: Smoke
+
+# Is the MCP server (mcp.kmerhosting.com) up and answering as expected? Light: curl only, under a minute.
+# Checks list: .github/smoke-checks.txt
+# While mcp.kmerhosting.com still runs the TypeScript server (KmerHosting/mcp), this runs on demand only.
+# Once the Rust server is deployed, add the schedule and the push trigger back, as in KmerHosting/mcp:
+#   schedule: - cron: "17 */6 * * *"     push: branches: [main]  (and the 240 s wait step below)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mcp-smoke
+  cancel-in-progress: true
+
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+
+      - name: Wait for the server deploy
+        if: github.event_name == 'push'
+        run: sleep 240
+
+      - name: Live checks
+        run: bash .github/scripts/smoke.sh .github/smoke-checks.txt
