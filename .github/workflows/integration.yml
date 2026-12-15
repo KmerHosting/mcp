@@ -8,8 +8,9 @@ on:
         required: true
         default: false
         type: boolean
-  schedule:
-    - cron: "17 2 * * *"
+# On demand only: the nightly run tested api.kmerhosting.com and mcp.kmerhosting.com, which still run
+# the TypeScript services, and needs the KH_TEST_* secrets. Add back once the Rust server is deployed:
+#   schedule: - cron: "17 2 * * *"
 
 permissions:
   contents: read
