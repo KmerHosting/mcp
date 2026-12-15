@@ -1,0 +1,39 @@
+[package]
+name = "kmerhosting-mcp"
+version = "0.4.0"
+edition = "2024"
+rust-version = "1.88"
+publish = false
+license = "Apache-2.0"
+description = "Official KmerHosting MCP server for AI clients, over stdio and Streamable HTTP (Rust port of KmerHosting/mcp)."
+repository = "https://github.com/KmerHosting/mcp-rust"
+
+[lib]
+name = "kmerhosting_mcp"
+path = "src/lib.rs"
+
+[[bin]]
+name = "kmerhosting-mcp"
+path = "src/main.rs"
+
+[dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+bytes = "1"
+futures-util = { version = "0.3", default-features = false, features = ["std", "async-await", "async-await-macro"] }
+percent-encoding = "2.3.2"
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "gzip", "brotli", "deflate", "zstd", "stream"] }
+serde_json = { version = "1.0.157", features = ["preserve_order", "float_roundtrip"] }
+tokio = { version = "1.54.2", features = ["rt-multi-thread", "macros", "net", "io-util", "io-std", "time", "sync"] }
+tokio-stream = "0.1"
+url = "2.5.9"
+uuid = { version = "1.29.3", features = ["v4"] }
+
+[dev-dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+flate2 = "1"
+tokio = { version = "1.54.2", features = ["full"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true
