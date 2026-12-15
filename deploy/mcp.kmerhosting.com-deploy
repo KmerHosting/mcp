@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Pull the latest main, test and build the Rust server, then swap the binary and restart.
+# Needs a Rust toolchain for the kmermcp user (cargo at /usr/local/bin/cargo or ~kmermcp/.cargo/bin).
+set -Eeuo pipefail
+
+exec 9>/run/lock/mcp.kmerhosting.com-deploy.lock
+flock -n 9 || exit 0
+
+app=/opt/mcp.kmerhosting.com
+cargo=/usr/local/bin/cargo
+[[ -x "$cargo" ]] || cargo="$(getent passwd kmermcp | cut -d: -f6)/.cargo/bin/cargo"
+
+cd "$app"
+runuser -u kmermcp -- git fetch --quiet origin main
+current_commit="$(runuser -u kmermcp -- git rev-parse HEAD)"
+target_commit="$(runuser -u kmermcp -- git rev-parse origin/main)"
+if [[ "$current_commit" == "$target_commit" ]]; then
+  exit 0
+fi
+
+runuser -u kmermcp -- git merge --ff-only "$target_commit"
+runuser -u kmermcp -- "$cargo" test --locked --quiet
+runuser -u kmermcp -- "$cargo" build --release --locked --quiet
+# Swap the binary atomically: the running service keeps its old inode until the restart.
+runuser -u kmermcp -- install -D -m 0755 target/release/kmerhosting-mcp bin/kmerhosting-mcp.new
+runuser -u kmermcp -- mv -f bin/kmerhosting-mcp.new bin/kmerhosting-mcp
+systemctl restart mcp.kmerhosting.com.service
+curl --fail --silent --show-error --retry 10 --retry-delay 1 https://mcp.kmerhosting.com/health >/dev/null
