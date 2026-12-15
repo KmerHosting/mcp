@@ -1,5 +1,5 @@
 //! A local server standing in for the KmerHosting API, the public domain search and the OAuth
-//! backend, with the same rules as the mock in `scripts/typescript-golden.ts` (keep both in sync),
+//! backend, with the same rules as the mock that recorded the TypeScript fixture,
 //! and helpers to run the built binary.
 
 #![allow(dead_code)]

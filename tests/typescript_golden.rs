@@ -1,5 +1,5 @@
 //! Replays every case recorded from the TypeScript server (`tests/fixtures/typescript-golden.json`,
-//! written by `scripts/typescript-golden.ts`) against the Rust binary, over HTTP and stdio, with
+//! recorded once from the TypeScript server) against the Rust binary, over HTTP and stdio, with
 //! the same mock upstream. Cases marked `divergent` in the fixture are where the Rust port answers
 //! differently on purpose (see PORTING.md); for those the test checks the documented Rust answer.
 
