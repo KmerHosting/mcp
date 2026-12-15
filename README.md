@@ -14,7 +14,7 @@
 [![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange.svg?logo=rust)](https://www.rust-lang.org)
 [![Ubuntu 24.04](https://img.shields.io/badge/CI-Ubuntu%2024.04-e95420.svg?logo=ubuntu&logoColor=white)](.github/workflows/ci.yml)
 
-[Development](docs/DEVELOPMENT.md) · [Porting notes](PORTING.md) · [Test deployment](DEPLOY-TEST.md)
+[Development](docs/DEVELOPMENT.md) · [Production](DEPLOY-PROD.md)
 
 </div>
 
@@ -56,12 +56,12 @@ scopes follow the key's IPv4 allowlist.
 ## Self-host
 
 Set `MCP_HTTP_PORT`, `MCP_PUBLIC_URL` and `KMERHOSTING_OAUTH_BACKEND_URL` to serve `/mcp` over
-HTTP. `deploy/` holds the systemd units and the nginx site; [DEPLOY-TEST.md](DEPLOY-TEST.md)
-runs a test copy on `mcp-test.kmerhosting.com`.
+HTTP. `deploy/` holds the systemd units and the nginx site.
 
-## Deploy
+## Production
 
-[DEPLOY-PROD.md](DEPLOY-PROD.md) is the step-by-step switch of production to this version, with rollback.
+Serves `https://mcp.kmerhosting.com/mcp`. [DEPLOY-PROD.md](DEPLOY-PROD.md) covers deployment,
+health checks, rollback and updates from GitHub releases.
 
 ## License
 
