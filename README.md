@@ -59,6 +59,10 @@ Set `MCP_HTTP_PORT`, `MCP_PUBLIC_URL` and `KMERHOSTING_OAUTH_BACKEND_URL` to ser
 HTTP. `deploy/` holds the systemd units and the nginx site; [DEPLOY-TEST.md](DEPLOY-TEST.md)
 runs a test copy on `mcp-test.kmerhosting.com`.
 
+## Deploy
+
+[DEPLOY-PROD.md](DEPLOY-PROD.md) is the step-by-step switch of production to this version, with rollback.
+
 ## License
 
 [Apache License 2.0](LICENSE). KmerHosting trademarks are not granted by the license.
