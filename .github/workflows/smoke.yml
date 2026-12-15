@@ -2,8 +2,7 @@ name: Smoke
 
 # Is the MCP server (mcp.kmerhosting.com) up and answering as expected? Light: curl only, under a minute.
 # Checks list: .github/smoke-checks.txt
-# While mcp.kmerhosting.com still runs the TypeScript server (KmerHosting/mcp), this runs on demand only.
-# Once the Rust server is deployed, add the schedule and the push trigger back, as in KmerHosting/mcp:
+# Runs on demand. A schedule can be added later:
 #   schedule: - cron: "17 */6 * * *"     push: branches: [main]  (and the 240 s wait step below)
 
 on:
