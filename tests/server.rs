@@ -77,6 +77,7 @@ async fn start(introspection_active: bool) -> (String, Arc<Upstream>) {
 
     let config = Config {
         public_url: "https://mcp.example.test".into(),
+        authorize_url: kmerhosting_mcp::http::DEFAULT_AUTHORIZE_URL.into(),
         oauth_backend: format!("{upstream_base}/oauth"),
         api_url: Some(format!("{upstream_base}/api")),
         search_url: Some(format!("{upstream_base}/domain")),

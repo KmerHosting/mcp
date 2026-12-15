@@ -75,6 +75,8 @@ KMERHOSTING_OAUTH_BACKEND_URL=https://YOUR_PROJECT.supabase.co/functions/v1/dash
 
 The systemd units, the auto-deploy timer and the Nginx site are in [deploy/](deploy/README.md). The OAuth backend is the Supabase Edge Function `dashboard-mcp-oauth`: Supabase stays the backend, and **the Supabase schema and Edge Functions remain in the KmerHosting Dashboard and API repositories** (this repository, like KmerHosting/mcp, has none); this repository only talks to them over HTTPS.
 
+[DEPLOY-TEST.md](DEPLOY-TEST.md) runs a test copy on `mcp-test.kmerhosting.com` against the read-only test API (`MCP_AUTHORIZE_URL` points OAuth to the test dashboard).
+
 ## Tools
 
 The server exposes account details and API activity (including operation routes and source IPv4s), service, domain/DNS, email hosting, shared hosting, complete public LXC management, and KVM management tools. `kmerhosting_domains_search` checks availability and price of 1 to 20 domain names through the public search service (no scope needed, 20 searches per minute per IP; override the service with `KMERHOSTING_DOMAIN_SEARCH_URL`). Mutations accept an optional `idempotencyKey`. Destructive, credential, terminal and subscription-changing tools require explicit confirmation; dangerous API scopes are additionally restricted by the key's IPv4 allowlist.

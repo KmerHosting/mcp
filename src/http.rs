@@ -32,7 +32,7 @@ pub const MAX_BATCH_SIZE: usize = 100;
 pub const KEEP_ALIVE: Duration = Duration::from_secs(15);
 
 const DEFAULT_PUBLIC_URL: &str = "https://mcp.kmerhosting.com";
-const AUTHORIZE_URL: &str = "https://dash.kmerhosting.com/oauth/authorize";
+pub const DEFAULT_AUTHORIZE_URL: &str = "https://dash.kmerhosting.com/oauth/authorize";
 const JSON_UTF8: &str = "application/json; charset=utf-8";
 /// `Response.json(...)` in Bun.
 const RESPONSE_JSON: &str = "application/json;charset=utf-8";
@@ -43,6 +43,9 @@ const EXPOSE_HEADERS: &str = "MCP-Session-Id, WWW-Authenticate";
 pub struct Config {
     /// `MCP_PUBLIC_URL` (default `https://mcp.kmerhosting.com`), without trailing slashes.
     pub public_url: String,
+    /// `MCP_AUTHORIZE_URL` (default the dashboard's `/oauth/authorize`): where clients send people
+    /// to approve access. A test copy points it to its test dashboard (DEPLOY-TEST.md).
+    pub authorize_url: String,
     /// `KMERHOSTING_OAUTH_BACKEND_URL`, without trailing slashes; empty when unset.
     pub oauth_backend: String,
     /// `KMERHOSTING_API_URL`.
@@ -60,6 +63,7 @@ impl Config {
                 .unwrap_or_else(|| DEFAULT_PUBLIC_URL.into())
                 .trim_end_matches('/')
                 .to_string(),
+            authorize_url: non_empty("MCP_AUTHORIZE_URL").unwrap_or_else(|| DEFAULT_AUTHORIZE_URL.into()),
             oauth_backend: non_empty("KMERHOSTING_OAUTH_BACKEND_URL")
                 .unwrap_or_default()
                 .trim_end_matches('/')
@@ -169,7 +173,7 @@ async fn handle(State(config): State<Arc<Config>>, request: Request) -> Response
             return json_response(
                 &json!({
                     "issuer": public,
-                    "authorization_endpoint": AUTHORIZE_URL,
+                    "authorization_endpoint": config.authorize_url,
                     "token_endpoint": format!("{public}/oauth/token"),
                     "registration_endpoint": format!("{public}/oauth/register"),
                     "revocation_endpoint": format!("{public}/oauth/revoke"),

@@ -79,6 +79,7 @@ The revision was still a draft in the SDK used by the source, and no recorded cl
 - A legacy batch with two requests sharing one id gets a response for each. The SDK's transport closed the stream after the first response for that id and dropped the second.
 - Diagnostic lines written to stderr in HTTP mode (`MCP HTTP error: ...`) are close to, but not always worded like, the SDK's `onerror` output. They are not part of the protocol and are not compared by the golden test.
 - A `POST /mcp` whose declared `Content-Length` is over 4 MiB is answered `413` after the body is read and discarded (bounded to 16 MiB and 5 s), so the client receives the `413` instead of a reset connection, as with Bun.
+- `MCP_AUTHORIZE_URL` (added) sets the authorization endpoint published in the OAuth metadata; unset, it stays `https://dash.kmerhosting.com/oauth/authorize`. Test copies use it (DEPLOY-TEST.md).
 
 ## Edge cases that differ from the TypeScript server
 

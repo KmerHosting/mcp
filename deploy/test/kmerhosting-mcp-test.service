@@ -1,0 +1,24 @@
+# Test copy of the MCP server (mcp-test.kmerhosting.com). See DEPLOY-TEST.md.
+# Separate unit, port, binary and settings: it never touches mcp.kmerhosting.com.service.
+[Unit]
+Description=KmerHosting MCP server, test copy (mcp-test.kmerhosting.com)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=kmermcp
+Group=kmermcp
+EnvironmentFile=/etc/kmerhosting-test/mcp.env
+# On the command line because EnvironmentFile wins over Environment=: the address, the port and
+# the read-only test API stay as they are whatever mcp.env says.
+ExecStart=/usr/bin/env MCP_HTTP_HOST=127.0.0.1 MCP_HTTP_PORT=18791 KMERHOSTING_API_URL=https://api-test.kmerhosting.com /opt/kmerhosting-test/bin/kmerhosting-mcp
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
