@@ -1,0 +1,4433 @@
+[
+ {
+  "name": "health",
+  "id": "get_health",
+  "method": "GET",
+  "path": "/health",
+  "tag": "",
+  "summary": "API health",
+  "scope": null,
+  "write": false,
+  "public": true,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "public.domain_search",
+  "id": "get_api_domain_search",
+  "method": "GET",
+  "path": "/api/domain-search",
+  "tag": "Domain Search",
+  "summary": "Check public domain availability",
+  "scope": null,
+  "write": false,
+  "public": true,
+  "params": [],
+  "query": [
+   {
+    "name": "domain",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "domains",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "q",
+    "type": "string",
+    "required": false
+   }
+  ],
+  "fields": []
+ },
+ {
+  "name": "public.domain_search.bulk",
+  "id": "post_api_domain_search",
+  "method": "POST",
+  "path": "/api/domain-search",
+  "tag": "Domain Search",
+  "summary": "Check public domain availability in bulk",
+  "scope": null,
+  "write": false,
+  "public": true,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "public.domain_search_fast",
+  "id": "get_api_domain_domain_search_fast",
+  "method": "GET",
+  "path": "/api/domain/domain-search-fast",
+  "tag": "Domain Search",
+  "summary": "Check public domain availability",
+  "scope": null,
+  "write": false,
+  "public": true,
+  "params": [],
+  "query": [
+   {
+    "name": "domain",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "domains",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "q",
+    "type": "string",
+    "required": false
+   }
+  ],
+  "fields": []
+ },
+ {
+  "name": "public.domain_search_fast.bulk",
+  "id": "post_api_domain_domain_search_fast",
+  "method": "POST",
+  "path": "/api/domain/domain-search-fast",
+  "tag": "Domain Search",
+  "summary": "Check public domain availability in bulk",
+  "scope": null,
+  "write": false,
+  "public": true,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "account.read",
+  "id": "get_v1_account",
+  "method": "GET",
+  "path": "/v1/account",
+  "tag": "Account",
+  "summary": "Get the authenticated account",
+  "scope": "account:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "account.api_usage",
+  "id": "get_v1_account_api_usage",
+  "method": "GET",
+  "path": "/v1/account/api-usage",
+  "tag": "Account",
+  "summary": "List API request activity",
+  "scope": "account:usage:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "charge_requests.create",
+  "id": "post_v1_charge_requests",
+  "method": "POST",
+  "path": "/v1/charge-requests",
+  "tag": "Charge Requests",
+  "summary": "Ask a customer to pay",
+  "scope": "charges:write",
+  "write": true,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": [
+   {
+    "name": "customer_id",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "amount_micros",
+    "type": "integer",
+    "required": true
+   },
+   {
+    "name": "currency",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "reference",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "description",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "return_url",
+    "type": "string",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "charge_requests.read",
+  "id": "get_v1_charge_requests_chargeRequestId",
+  "method": "GET",
+  "path": "/v1/charge-requests/{chargeRequestId}",
+  "tag": "Charge Requests",
+  "summary": "Get a charge request",
+  "scope": null,
+  "write": false,
+  "public": false,
+  "params": [
+   "chargeRequestId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "services.list",
+  "id": "get_v1_services",
+  "method": "GET",
+  "path": "/v1/services",
+  "tag": "Services",
+  "summary": "List all customer services",
+  "scope": "services:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "services.read",
+  "id": "get_v1_services_serviceId",
+  "method": "GET",
+  "path": "/v1/services/{serviceId}",
+  "tag": "Services",
+  "summary": "Get one customer service",
+  "scope": "services:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.list",
+  "id": "get_v1_domains",
+  "method": "GET",
+  "path": "/v1/domains",
+  "tag": "Domains",
+  "summary": "List owned domains",
+  "scope": "domains:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.read",
+  "id": "get_v1_domains_domainId",
+  "method": "GET",
+  "path": "/v1/domains/{domainId}",
+  "tag": "Domains",
+  "summary": "Get an owned domain",
+  "scope": "domains:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.auto_renew",
+  "id": "put_v1_domains_domainId_auto_renew",
+  "method": "PUT",
+  "path": "/v1/domains/{domainId}/auto-renew",
+  "tag": "Domains",
+  "summary": "Set domain auto-renew",
+  "scope": "domains:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "enabled",
+    "type": "boolean",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "domains.nameservers",
+  "id": "put_v1_domains_domainId_nameservers",
+  "method": "PUT",
+  "path": "/v1/domains/{domainId}/nameservers",
+  "tag": "Domains",
+  "summary": "Queue a nameserver update",
+  "scope": "domains:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "nameServers",
+    "type": "array",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "domains.dns.list",
+  "id": "get_v1_domains_domainId_dns",
+  "method": "GET",
+  "path": "/v1/domains/{domainId}/dns",
+  "tag": "Domains",
+  "summary": "List DNS records",
+  "scope": "domains:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.dns.create",
+  "id": "post_v1_domains_domainId_dns",
+  "method": "POST",
+  "path": "/v1/domains/{domainId}/dns",
+  "tag": "Domains",
+  "summary": "Queue a DNS record creation",
+  "scope": "domains:dns:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "name",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "type",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "content",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "contents",
+    "type": "array",
+    "required": false
+   },
+   {
+    "name": "ttl",
+    "type": "integer",
+    "required": false
+   },
+   {
+    "name": "priority",
+    "type": "integer",
+    "required": false
+   }
+  ]
+ },
+ {
+  "name": "domains.dns.update",
+  "id": "put_v1_domains_domainId_dns_recordId",
+  "method": "PUT",
+  "path": "/v1/domains/{domainId}/dns/{recordId}",
+  "tag": "Domains",
+  "summary": "Queue a DNS record update",
+  "scope": "domains:dns:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "domainId",
+   "recordId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "name",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "type",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "content",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "contents",
+    "type": "array",
+    "required": false
+   },
+   {
+    "name": "ttl",
+    "type": "integer",
+    "required": false
+   },
+   {
+    "name": "priority",
+    "type": "integer",
+    "required": false
+   }
+  ]
+ },
+ {
+  "name": "domains.dns.delete",
+  "id": "delete_v1_domains_domainId_dns_recordId",
+  "method": "DELETE",
+  "path": "/v1/domains/{domainId}/dns/{recordId}",
+  "tag": "Domains",
+  "summary": "Queue DNS record deletion",
+  "scope": "domains:dns:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "domainId",
+   "recordId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "email.services.list",
+  "id": "get_v1_email_services",
+  "method": "GET",
+  "path": "/v1/email/services",
+  "tag": "Email Hosting",
+  "summary": "List owned email hosting services",
+  "scope": "email:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "email.services.purchase",
+  "id": "post_v1_email_services",
+  "method": "POST",
+  "path": "/v1/email/services",
+  "tag": "Email Hosting",
+  "summary": "Buy an Email Hosting plan, paid from account credit",
+  "scope": "orders:write",
+  "write": true,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "email.services.provision",
+  "id": "post_v1_email_services_serviceId_provision",
+  "method": "POST",
+  "path": "/v1/email/services/{serviceId}/provision",
+  "tag": "Email Hosting",
+  "summary": "Provision an owned email service",
+  "scope": "email:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "email.services.dns.sync",
+  "id": "post_v1_email_services_serviceId_dns_sync",
+  "method": "POST",
+  "path": "/v1/email/services/{serviceId}/dns/sync",
+  "tag": "Email Hosting",
+  "summary": "Synchronize email service DNS",
+  "scope": "email:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "hosting.services.list",
+  "id": "get_v1_hosting_services",
+  "method": "GET",
+  "path": "/v1/hosting/services",
+  "tag": "Shared Hosting",
+  "summary": "List owned shared-hosting services",
+  "scope": "hosting:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "hosting.services.purchase",
+  "id": "post_v1_hosting_services",
+  "method": "POST",
+  "path": "/v1/hosting/services",
+  "tag": "Shared Hosting",
+  "summary": "Buy a hosting plan, paid from account credit",
+  "scope": "orders:write",
+  "write": true,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": [
+   {
+    "name": "planCode",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "primaryDomain",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "billingMonths",
+    "type": "integer",
+    "required": false
+   },
+   {
+    "name": "supportLevel",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "promoCode",
+    "type": "string",
+    "required": false
+   }
+  ]
+ },
+ {
+  "name": "hosting.services.stats",
+  "id": "get_v1_hosting_services_serviceId_stats",
+  "method": "GET",
+  "path": "/v1/hosting/services/{serviceId}/stats",
+  "tag": "Shared Hosting",
+  "summary": "Get provider-neutral service statistics",
+  "scope": "hosting:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "hosting.services.panel_access",
+  "id": "post_v1_hosting_services_serviceId_panel_access",
+  "method": "POST",
+  "path": "/v1/hosting/services/{serviceId}/panel-access",
+  "tag": "Shared Hosting",
+  "summary": "Create a temporary hosting panel link",
+  "scope": "hosting:panel:access",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "target",
+    "type": "string",
+    "required": false
+   }
+  ]
+ },
+ {
+  "name": "lxc.instances.list",
+  "id": "get_v1_lxc_instances",
+  "method": "GET",
+  "path": "/v1/lxc/instances",
+  "tag": "LXC",
+  "summary": "List owned LXC instances",
+  "scope": "lxc:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "lxc.instances.read",
+  "id": "get_v1_lxc_instances_serviceId",
+  "method": "GET",
+  "path": "/v1/lxc/instances/{serviceId}",
+  "tag": "LXC",
+  "summary": "Get LXC instance details",
+  "scope": "lxc:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "lxc.instances.metrics",
+  "id": "get_v1_lxc_instances_serviceId_metrics",
+  "method": "GET",
+  "path": "/v1/lxc/instances/{serviceId}/metrics",
+  "tag": "LXC",
+  "summary": "Get LXC metrics for the last 24 hours",
+  "scope": "lxc:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "lxc.instances.action",
+  "id": "post_v1_lxc_instances_serviceId_actions",
+  "method": "POST",
+  "path": "/v1/lxc/instances/{serviceId}/actions",
+  "tag": "LXC",
+  "summary": "Control an LXC instance",
+  "scope": "lxc:power:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "action",
+    "type": "string",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "lxc.snapshots.list",
+  "id": "get_v1_lxc_instances_serviceId_snapshots",
+  "method": "GET",
+  "path": "/v1/lxc/instances/{serviceId}/snapshots",
+  "tag": "LXC",
+  "summary": "List LXC snapshots",
+  "scope": "lxc:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "lxc.snapshots.mutate",
+  "id": "post_v1_lxc_instances_serviceId_snapshots",
+  "method": "POST",
+  "path": "/v1/lxc/instances/{serviceId}/snapshots",
+  "tag": "LXC",
+  "summary": "Create, delete or restore an LXC snapshot",
+  "scope": "lxc:snapshots:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "action",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "name",
+    "type": "string",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "lxc.instances.password",
+  "id": "post_v1_lxc_instances_serviceId_password",
+  "method": "POST",
+  "path": "/v1/lxc/instances/{serviceId}/password",
+  "tag": "LXC",
+  "summary": "Change the LXC root password",
+  "scope": "lxc:credentials:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "password",
+    "type": "string",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "lxc.instances.reinstall",
+  "id": "post_v1_lxc_instances_serviceId_reinstall",
+  "method": "POST",
+  "path": "/v1/lxc/instances/{serviceId}/reinstall",
+  "tag": "LXC",
+  "summary": "Erase and reinstall an LXC instance",
+  "scope": "lxc:reinstall",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "distribution",
+    "type": "string",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "lxc.instances.terminal_ticket",
+  "id": "post_v1_lxc_instances_serviceId_terminal_ticket",
+  "method": "POST",
+  "path": "/v1/lxc/instances/{serviceId}/terminal-ticket",
+  "tag": "LXC",
+  "summary": "Create a short-lived LXC terminal ticket",
+  "scope": "lxc:terminal:access",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "lxc.instances.auto_renew",
+  "id": "put_v1_lxc_instances_serviceId_auto_renew",
+  "method": "PUT",
+  "path": "/v1/lxc/instances/{serviceId}/auto-renew",
+  "tag": "LXC",
+  "summary": "Set LXC auto-renew",
+  "scope": "lxc:subscription:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "enabled",
+    "type": "boolean",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "lxc.instances.billing_period",
+  "id": "put_v1_lxc_instances_serviceId_billing_period",
+  "method": "PUT",
+  "path": "/v1/lxc/instances/{serviceId}/billing-period",
+  "tag": "LXC",
+  "summary": "Set the LXC billing period",
+  "scope": "lxc:subscription:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "billingMonths",
+    "type": "integer",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "kvm.instances.list",
+  "id": "get_v1_kvm_instances",
+  "method": "GET",
+  "path": "/v1/kvm/instances",
+  "tag": "KVM",
+  "summary": "List owned KVM instances",
+  "scope": "kvm:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "kvm.instances.read",
+  "id": "get_v1_kvm_instances_serviceId",
+  "method": "GET",
+  "path": "/v1/kvm/instances/{serviceId}",
+  "tag": "KVM",
+  "summary": "Get KVM details",
+  "scope": "kvm:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "kvm.instances.action",
+  "id": "post_v1_kvm_instances_serviceId_actions",
+  "method": "POST",
+  "path": "/v1/kvm/instances/{serviceId}/actions",
+  "tag": "KVM",
+  "summary": "Control a KVM instance",
+  "scope": "kvm:power:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "action",
+    "type": "string",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "kvm.instances.auto_renew",
+  "id": "put_v1_kvm_instances_serviceId_auto_renew",
+  "method": "PUT",
+  "path": "/v1/kvm/instances/{serviceId}/auto-renew",
+  "tag": "KVM",
+  "summary": "Set KVM auto-renew",
+  "scope": "kvm:subscription:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "enabled",
+    "type": "boolean",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "kvm.instances.password",
+  "id": "post_v1_kvm_instances_serviceId_password",
+  "method": "POST",
+  "path": "/v1/kvm/instances/{serviceId}/password",
+  "tag": "KVM",
+  "summary": "Reset the KVM root password",
+  "scope": "kvm:credentials:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "password",
+    "type": "string",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "kvm.instances.renew",
+  "id": "post_v1_kvm_instances_serviceId_renew",
+  "method": "POST",
+  "path": "/v1/kvm/instances/{serviceId}/renew",
+  "tag": "KVM",
+  "summary": "Renew a KVM instance",
+  "scope": "kvm:subscription:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "billingMonths",
+    "type": "integer",
+    "required": false
+   }
+  ]
+ },
+ {
+  "name": "kvm.instances.cancel",
+  "id": "post_v1_kvm_instances_serviceId_cancel",
+  "method": "POST",
+  "path": "/v1/kvm/instances/{serviceId}/cancel",
+  "tag": "KVM",
+  "summary": "Schedule KVM cancellation",
+  "scope": "kvm:subscription:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "kvm.instances.keep_service",
+  "id": "post_v1_kvm_instances_serviceId_keep_service",
+  "method": "POST",
+  "path": "/v1/kvm/instances/{serviceId}/keep-service",
+  "tag": "KVM",
+  "summary": "Keep a KVM service and revoke cancellation",
+  "scope": "kvm:subscription:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "kvm.snapshots.list",
+  "id": "get_v1_kvm_instances_serviceId_snapshots",
+  "method": "GET",
+  "path": "/v1/kvm/instances/{serviceId}/snapshots",
+  "tag": "KVM",
+  "summary": "List KVM snapshots",
+  "scope": "kvm:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "kvm.snapshots.create",
+  "id": "post_v1_kvm_instances_serviceId_snapshots",
+  "method": "POST",
+  "path": "/v1/kvm/instances/{serviceId}/snapshots",
+  "tag": "KVM",
+  "summary": "Create a KVM snapshot",
+  "scope": "kvm:snapshots:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "name",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "description",
+    "type": "string",
+    "required": false
+   }
+  ]
+ },
+ {
+  "name": "kvm.snapshots.update",
+  "id": "patch_v1_kvm_instances_serviceId_snapshots_snapshotId",
+  "method": "PATCH",
+  "path": "/v1/kvm/instances/{serviceId}/snapshots/{snapshotId}",
+  "tag": "KVM",
+  "summary": "Update a KVM snapshot",
+  "scope": "kvm:snapshots:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId",
+   "snapshotId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "name",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "description",
+    "type": "string",
+    "required": false
+   }
+  ]
+ },
+ {
+  "name": "kvm.snapshots.delete",
+  "id": "delete_v1_kvm_instances_serviceId_snapshots_snapshotId",
+  "method": "DELETE",
+  "path": "/v1/kvm/instances/{serviceId}/snapshots/{snapshotId}",
+  "tag": "KVM",
+  "summary": "Delete a KVM snapshot",
+  "scope": "kvm:snapshots:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId",
+   "snapshotId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "kvm.snapshots.rollback",
+  "id": "post_v1_kvm_instances_serviceId_snapshots_rollback",
+  "method": "POST",
+  "path": "/v1/kvm/instances/{serviceId}/snapshots/rollback",
+  "tag": "KVM",
+  "summary": "Rollback a KVM snapshot",
+  "scope": "kvm:snapshots:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "snapshotId",
+    "type": "string",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "account.summary",
+  "id": "get_v1_account_summary",
+  "method": "GET",
+  "path": "/v1/account/summary",
+  "tag": "Account",
+  "summary": "Account summary: profile, credit balance and services",
+  "scope": "account:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "account.analysis",
+  "id": "get_v1_account_analysis",
+  "method": "GET",
+  "path": "/v1/account/analysis",
+  "tag": "Account",
+  "summary": "Spending and service analysis",
+  "scope": "account:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "account.network",
+  "id": "get_v1_account_network",
+  "method": "GET",
+  "path": "/v1/account/network",
+  "tag": "Account",
+  "summary": "Servers and addresses of the account's services",
+  "scope": "account:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "account.activity",
+  "id": "get_v1_account_activity",
+  "method": "GET",
+  "path": "/v1/account/activity",
+  "tag": "Account",
+  "summary": "Account activity log",
+  "scope": "account:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [
+   {
+    "name": "limit",
+    "type": "integer",
+    "required": false
+   },
+   {
+    "name": "offset",
+    "type": "integer",
+    "required": false
+   },
+   {
+    "name": "query",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "action",
+    "type": "string",
+    "required": false
+   }
+  ],
+  "fields": []
+ },
+ {
+  "name": "account.profile.update",
+  "id": "patch_v1_account_profile",
+  "method": "PATCH",
+  "path": "/v1/account/profile",
+  "tag": "Account",
+  "summary": "Update profile details",
+  "scope": "account:write",
+  "write": true,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": [
+   {
+    "name": "full_name",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "first_name",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "last_name",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "username",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "phone",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "whatsapp",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "company_name",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "address",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "city",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "state_region",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "postal_code",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "country",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "preferred_language",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "timezone",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "preferred_contact_method",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "bio",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "website",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "notification_preferences",
+    "type": "object",
+    "required": false
+   }
+  ]
+ },
+ {
+  "name": "account.data_export",
+  "id": "get_v1_account_data_export",
+  "method": "GET",
+  "path": "/v1/account/data-export",
+  "tag": "Account",
+  "summary": "Export the account's data",
+  "scope": "account:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [
+   {
+    "name": "format",
+    "type": "string",
+    "required": false
+   }
+  ],
+  "fields": []
+ },
+ {
+  "name": "account.notification_emails",
+  "id": "get_v1_account_notification_emails",
+  "method": "GET",
+  "path": "/v1/account/notification-emails",
+  "tag": "Account",
+  "summary": "Emails sent to the account",
+  "scope": "account:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "account.offers",
+  "id": "get_v1_account_offers",
+  "method": "GET",
+  "path": "/v1/account/offers",
+  "tag": "Account",
+  "summary": "Offers and free grants available to the account",
+  "scope": "account:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "account.lxc_offers",
+  "id": "get_v1_account_lxc_offers",
+  "method": "GET",
+  "path": "/v1/account/lxc-offers",
+  "tag": "Account",
+  "summary": "Custom LXC offers made to the account",
+  "scope": "lxc:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "notifications.list",
+  "id": "get_v1_notifications",
+  "method": "GET",
+  "path": "/v1/notifications",
+  "tag": "Account",
+  "summary": "List notifications",
+  "scope": "account:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [
+   {
+    "name": "limit",
+    "type": "integer",
+    "required": false
+   },
+   {
+    "name": "before",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "product",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "unreadOnly",
+    "type": "boolean",
+    "required": false
+   }
+  ],
+  "fields": []
+ },
+ {
+  "name": "notifications.mark_read",
+  "id": "post_v1_notifications_id_read",
+  "method": "POST",
+  "path": "/v1/notifications/{id}/read",
+  "tag": "Account",
+  "summary": "Mark a notification as read",
+  "scope": "account:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "id"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "notifications.mark_all_read",
+  "id": "post_v1_notifications_read_all",
+  "method": "POST",
+  "path": "/v1/notifications/read-all",
+  "tag": "Account",
+  "summary": "Mark every notification as read",
+  "scope": "account:write",
+  "write": true,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "notifications.delete",
+  "id": "delete_v1_notifications_id",
+  "method": "DELETE",
+  "path": "/v1/notifications/{id}",
+  "tag": "Account",
+  "summary": "Delete a notification",
+  "scope": "account:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "id"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "notifications.delete_many",
+  "id": "post_v1_notifications_delete",
+  "method": "POST",
+  "path": "/v1/notifications/delete",
+  "tag": "Account",
+  "summary": "Delete several notifications",
+  "scope": "account:write",
+  "write": true,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": [
+   {
+    "name": "ids",
+    "type": "array",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "referral.read",
+  "id": "get_v1_referral",
+  "method": "GET",
+  "path": "/v1/referral",
+  "tag": "Account",
+  "summary": "Referral code and referred accounts",
+  "scope": "account:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "referral.attach",
+  "id": "post_v1_referral_attach",
+  "method": "POST",
+  "path": "/v1/referral/attach",
+  "tag": "Account",
+  "summary": "Attach the account to a referral code",
+  "scope": "account:write",
+  "write": true,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": [
+   {
+    "name": "referralCode",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "referralSub",
+    "type": "string",
+    "required": false
+   }
+  ]
+ },
+ {
+  "name": "support.tickets.list",
+  "id": "get_v1_support_tickets",
+  "method": "GET",
+  "path": "/v1/support/tickets",
+  "tag": "Support",
+  "summary": "List support tickets",
+  "scope": "support:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "support.tickets.create",
+  "id": "post_v1_support_tickets",
+  "method": "POST",
+  "path": "/v1/support/tickets",
+  "tag": "Support",
+  "summary": "Open a support ticket",
+  "scope": "support:write",
+  "write": true,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": [
+   {
+    "name": "subject",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "message",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "recipient",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "attachments",
+    "type": "array",
+    "required": false
+   }
+  ]
+ },
+ {
+  "name": "support.tickets.read",
+  "id": "get_v1_support_tickets_ticketId",
+  "method": "GET",
+  "path": "/v1/support/tickets/{ticketId}",
+  "tag": "Support",
+  "summary": "Read a support ticket and its replies",
+  "scope": "support:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "ticketId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "support.tickets.reply",
+  "id": "post_v1_support_tickets_ticketId_replies",
+  "method": "POST",
+  "path": "/v1/support/tickets/{ticketId}/replies",
+  "tag": "Support",
+  "summary": "Reply to a support ticket",
+  "scope": "support:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "ticketId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "message",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "attachments",
+    "type": "array",
+    "required": false
+   }
+  ]
+ },
+ {
+  "name": "support.tickets.close",
+  "id": "post_v1_support_tickets_ticketId_close",
+  "method": "POST",
+  "path": "/v1/support/tickets/{ticketId}/close",
+  "tag": "Support",
+  "summary": "Close a support ticket",
+  "scope": "support:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "ticketId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "support.tickets.rate",
+  "id": "post_v1_support_tickets_ticketId_rating",
+  "method": "POST",
+  "path": "/v1/support/tickets/{ticketId}/rating",
+  "tag": "Support",
+  "summary": "Rate a closed support ticket",
+  "scope": "support:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "ticketId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "rating",
+    "type": "integer",
+    "required": true
+   },
+   {
+    "name": "comment",
+    "type": "string",
+    "required": false
+   }
+  ]
+ },
+ {
+  "name": "support.attachments.read",
+  "id": "get_v1_support_attachments_attachmentId",
+  "method": "GET",
+  "path": "/v1/support/attachments/{attachmentId}",
+  "tag": "Support",
+  "summary": "Download a support attachment",
+  "scope": "support:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "attachmentId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "billing.documents.list",
+  "id": "get_v1_billing_documents",
+  "method": "GET",
+  "path": "/v1/billing/documents",
+  "tag": "Billing",
+  "summary": "List invoices and receipts",
+  "scope": "billing:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "billing.documents.pdf",
+  "id": "get_v1_billing_documents_documentId_pdf",
+  "method": "GET",
+  "path": "/v1/billing/documents/{documentId}/pdf",
+  "tag": "Billing",
+  "summary": "Download an invoice or receipt as PDF",
+  "scope": "billing:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "documentId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "billing.credit_history",
+  "id": "get_v1_billing_credit_history",
+  "method": "GET",
+  "path": "/v1/billing/credit-history",
+  "tag": "Billing",
+  "summary": "Account credit history",
+  "scope": "billing:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [
+   {
+    "name": "type",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "page",
+    "type": "integer",
+    "required": false
+   },
+   {
+    "name": "limit",
+    "type": "integer",
+    "required": false
+   }
+  ],
+  "fields": []
+ },
+ {
+  "name": "billing.refunds.list",
+  "id": "get_v1_billing_refunds",
+  "method": "GET",
+  "path": "/v1/billing/refunds",
+  "tag": "Billing",
+  "summary": "List refund requests",
+  "scope": "billing:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "billing.refunds.create",
+  "id": "post_v1_billing_refunds",
+  "method": "POST",
+  "path": "/v1/billing/refunds",
+  "tag": "Billing",
+  "summary": "Request a refund of a billing document",
+  "scope": "billing:write",
+  "write": true,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": [
+   {
+    "name": "documentId",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "reason",
+    "type": "string",
+    "required": false
+   }
+  ]
+ },
+ {
+  "name": "billing.renewals.list",
+  "id": "get_v1_billing_renewals",
+  "method": "GET",
+  "path": "/v1/billing/renewals",
+  "tag": "Billing",
+  "summary": "Upcoming renewals of every service",
+  "scope": "billing:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "billing.renewals.auto_renew",
+  "id": "put_v1_billing_renewals_auto_renew",
+  "method": "PUT",
+  "path": "/v1/billing/renewals/auto-renew",
+  "tag": "Billing",
+  "summary": "Turn automatic renewal of a service on or off",
+  "scope": "billing:write",
+  "write": true,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": [
+   {
+    "name": "source",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "serviceId",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "enabled",
+    "type": "boolean",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "billing.recharges.create",
+  "id": "post_v1_billing_recharges",
+  "method": "POST",
+  "path": "/v1/billing/recharges",
+  "tag": "Billing",
+  "summary": "Start a credit recharge with CamerPay or NotchPay",
+  "scope": "billing:write",
+  "write": true,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": [
+   {
+    "name": "amountUsd",
+    "type": "number",
+    "required": true
+   },
+   {
+    "name": "gateway",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "continueUrl",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "paymentCountry",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "paymentCurrency",
+    "type": "string",
+    "required": false
+   }
+  ]
+ },
+ {
+  "name": "billing.recharges.status",
+  "id": "get_v1_billing_recharges_invoiceId",
+  "method": "GET",
+  "path": "/v1/billing/recharges/{invoiceId}",
+  "tag": "Billing",
+  "summary": "Status of a credit recharge",
+  "scope": "billing:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "invoiceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "billing.charge_requests.read",
+  "id": "get_v1_billing_charge_requests_requestId",
+  "method": "GET",
+  "path": "/v1/billing/charge-requests/{requestId}",
+  "tag": "Billing",
+  "summary": "Read a merchant charge request made to the account",
+  "scope": "billing:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "requestId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "billing.charge_requests.cancel",
+  "id": "post_v1_billing_charge_requests_requestId_cancel",
+  "method": "POST",
+  "path": "/v1/billing/charge-requests/{requestId}/cancel",
+  "tag": "Billing",
+  "summary": "Refuse a merchant charge request",
+  "scope": "billing:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "requestId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "billing.promo_quote",
+  "id": "post_v1_billing_promo_quote",
+  "method": "POST",
+  "path": "/v1/billing/promo-quote",
+  "tag": "Billing",
+  "summary": "Check a promo code against an amount",
+  "scope": "billing:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "product",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "amountMicros",
+    "type": "integer",
+    "required": false
+   }
+  ]
+ },
+ {
+  "name": "domains.overview",
+  "id": "get_v1_domains_overview",
+  "method": "GET",
+  "path": "/v1/domains/overview",
+  "tag": "Domains",
+  "summary": "Domain account overview",
+  "scope": "domains:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.search",
+  "id": "post_v1_domains_search",
+  "method": "POST",
+  "path": "/v1/domains/search",
+  "tag": "Domains",
+  "summary": "Check the availability of domain names",
+  "scope": "domains:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": [
+   {
+    "name": "domainName",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "domains",
+    "type": "array",
+    "required": false
+   }
+  ]
+ },
+ {
+  "name": "domains.prices",
+  "id": "get_v1_domains_prices",
+  "method": "GET",
+  "path": "/v1/domains/prices",
+  "tag": "Domains",
+  "summary": "Registration, transfer and renewal prices",
+  "scope": "domains:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.pricing",
+  "id": "post_v1_domains_pricing",
+  "method": "POST",
+  "path": "/v1/domains/pricing",
+  "tag": "Domains",
+  "summary": "Price of one domain name",
+  "scope": "domains:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.registrations.create",
+  "id": "post_v1_domains_registrations",
+  "method": "POST",
+  "path": "/v1/domains/registrations",
+  "tag": "Domains",
+  "summary": "Register a domain, paid from account credit",
+  "scope": "orders:write",
+  "write": true,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.transfers.create",
+  "id": "post_v1_domains_transfers",
+  "method": "POST",
+  "path": "/v1/domains/transfers",
+  "tag": "Domains",
+  "summary": "Transfer a domain in, paid from account credit",
+  "scope": "orders:write",
+  "write": true,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.renewals.create",
+  "id": "post_v1_domains_renewals",
+  "method": "POST",
+  "path": "/v1/domains/renewals",
+  "tag": "Domains",
+  "summary": "Renew a domain, paid from account credit",
+  "scope": "orders:write",
+  "write": true,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.included.list",
+  "id": "get_v1_domains_included",
+  "method": "GET",
+  "path": "/v1/domains/included",
+  "tag": "Domains",
+  "summary": "Free domains included with hosting plans",
+  "scope": "domains:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.included.claim",
+  "id": "post_v1_domains_included_claim",
+  "method": "POST",
+  "path": "/v1/domains/included/claim",
+  "tag": "Domains",
+  "summary": "Claim an included domain",
+  "scope": "orders:write",
+  "write": true,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.contacts.list",
+  "id": "get_v1_domains_contacts",
+  "method": "GET",
+  "path": "/v1/domains/contacts",
+  "tag": "Domains",
+  "summary": "List registrant contacts",
+  "scope": "domains:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.contacts.create",
+  "id": "post_v1_domains_contacts",
+  "method": "POST",
+  "path": "/v1/domains/contacts",
+  "tag": "Domains",
+  "summary": "Create a registrant contact",
+  "scope": "domains:write",
+  "write": true,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.contacts.update",
+  "id": "put_v1_domains_contacts_contactId",
+  "method": "PUT",
+  "path": "/v1/domains/contacts/{contactId}",
+  "tag": "Domains",
+  "summary": "Update a registrant contact",
+  "scope": "domains:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "contactId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.contacts.delete",
+  "id": "delete_v1_domains_contacts_contactId",
+  "method": "DELETE",
+  "path": "/v1/domains/contacts/{contactId}",
+  "tag": "Domains",
+  "summary": "Delete a registrant contact",
+  "scope": "domains:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "contactId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.contacts.verification",
+  "id": "post_v1_domains_contacts_contactId_verification",
+  "method": "POST",
+  "path": "/v1/domains/contacts/{contactId}/verification",
+  "tag": "Domains",
+  "summary": "Send the contact verification email again",
+  "scope": "domains:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "contactId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.orders.list",
+  "id": "get_v1_domains_orders",
+  "method": "GET",
+  "path": "/v1/domains/orders",
+  "tag": "Domains",
+  "summary": "List domain orders",
+  "scope": "domains:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.orders.read",
+  "id": "get_v1_domains_orders_orderId",
+  "method": "GET",
+  "path": "/v1/domains/orders/{orderId}",
+  "tag": "Domains",
+  "summary": "Read a domain order",
+  "scope": "domains:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "orderId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.orders.payment",
+  "id": "get_v1_domains_orders_orderId_payment",
+  "method": "GET",
+  "path": "/v1/domains/orders/{orderId}/payment",
+  "tag": "Domains",
+  "summary": "Payment status of a domain order",
+  "scope": "domains:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "orderId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.invoices",
+  "id": "get_v1_domains_invoices",
+  "method": "GET",
+  "path": "/v1/domains/invoices",
+  "tag": "Domains",
+  "summary": "Domain invoices",
+  "scope": "domains:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.notifications.list",
+  "id": "get_v1_domains_notifications",
+  "method": "GET",
+  "path": "/v1/domains/notifications",
+  "tag": "Domains",
+  "summary": "Domain notifications",
+  "scope": "domains:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.notifications.read",
+  "id": "post_v1_domains_notifications_notificationId_read",
+  "method": "POST",
+  "path": "/v1/domains/notifications/{notificationId}/read",
+  "tag": "Domains",
+  "summary": "Mark a domain notification as read",
+  "scope": "domains:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "notificationId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.sync",
+  "id": "post_v1_domains_domainId_sync",
+  "method": "POST",
+  "path": "/v1/domains/{domainId}/sync",
+  "tag": "Domains",
+  "summary": "Refresh a domain from the registry",
+  "scope": "domains:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.lock",
+  "id": "put_v1_domains_domainId_lock",
+  "method": "PUT",
+  "path": "/v1/domains/{domainId}/lock",
+  "tag": "Domains",
+  "summary": "Lock or unlock a domain for transfers",
+  "scope": "domains:transfer:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "locked",
+    "type": "boolean",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "domains.privacy",
+  "id": "put_v1_domains_domainId_privacy",
+  "method": "PUT",
+  "path": "/v1/domains/{domainId}/privacy",
+  "tag": "Domains",
+  "summary": "Turn WHOIS privacy on or off",
+  "scope": "domains:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "enabled",
+    "type": "boolean",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "domains.contacts.assign",
+  "id": "put_v1_domains_domainId_contacts",
+  "method": "PUT",
+  "path": "/v1/domains/{domainId}/contacts",
+  "tag": "Domains",
+  "summary": "Assign the contacts of a domain",
+  "scope": "domains:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.transfer_code",
+  "id": "post_v1_domains_domainId_transfer_code",
+  "method": "POST",
+  "path": "/v1/domains/{domainId}/transfer-code",
+  "tag": "Domains",
+  "summary": "Get the transfer authorization code",
+  "scope": "domains:transfer:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.transfer.query",
+  "id": "post_v1_domains_domainId_transfer_query",
+  "method": "POST",
+  "path": "/v1/domains/{domainId}/transfer/query",
+  "tag": "Domains",
+  "summary": "Refresh the status of an outgoing transfer",
+  "scope": "domains:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.transfer.approve",
+  "id": "post_v1_domains_domainId_transfer_approve",
+  "method": "POST",
+  "path": "/v1/domains/{domainId}/transfer/approve",
+  "tag": "Domains",
+  "summary": "Approve an outgoing transfer",
+  "scope": "domains:transfer:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.transfer.reject",
+  "id": "post_v1_domains_domainId_transfer_reject",
+  "method": "POST",
+  "path": "/v1/domains/{domainId}/transfer/reject",
+  "tag": "Domains",
+  "summary": "Reject an outgoing transfer",
+  "scope": "domains:transfer:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.transfer.cancel",
+  "id": "post_v1_domains_domainId_transfer_cancel",
+  "method": "POST",
+  "path": "/v1/domains/{domainId}/transfer/cancel",
+  "tag": "Domains",
+  "summary": "Cancel an incoming transfer",
+  "scope": "domains:transfer:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.forwarding.read",
+  "id": "get_v1_domains_domainId_forwarding",
+  "method": "GET",
+  "path": "/v1/domains/{domainId}/forwarding",
+  "tag": "Domains",
+  "summary": "Read URL forwarding",
+  "scope": "domains:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.forwarding.set",
+  "id": "put_v1_domains_domainId_forwarding",
+  "method": "PUT",
+  "path": "/v1/domains/{domainId}/forwarding",
+  "tag": "Domains",
+  "summary": "Set URL forwarding",
+  "scope": "domains:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.forwarding.delete",
+  "id": "delete_v1_domains_domainId_forwarding",
+  "method": "DELETE",
+  "path": "/v1/domains/{domainId}/forwarding",
+  "tag": "Domains",
+  "summary": "Remove URL forwarding",
+  "scope": "domains:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.glue_hosts.list",
+  "id": "get_v1_domains_domainId_glue_hosts",
+  "method": "GET",
+  "path": "/v1/domains/{domainId}/glue-hosts",
+  "tag": "Domains",
+  "summary": "List glue records (child name servers)",
+  "scope": "domains:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.glue_hosts.create",
+  "id": "post_v1_domains_domainId_glue_hosts",
+  "method": "POST",
+  "path": "/v1/domains/{domainId}/glue-hosts",
+  "tag": "Domains",
+  "summary": "Create a glue record",
+  "scope": "domains:dns:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.glue_hosts.update",
+  "id": "put_v1_domains_domainId_glue_hosts_host",
+  "method": "PUT",
+  "path": "/v1/domains/{domainId}/glue-hosts/{host}",
+  "tag": "Domains",
+  "summary": "Update a glue record",
+  "scope": "domains:dns:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "domainId",
+   "host"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.glue_hosts.delete",
+  "id": "delete_v1_domains_domainId_glue_hosts_host",
+  "method": "DELETE",
+  "path": "/v1/domains/{domainId}/glue-hosts/{host}",
+  "tag": "Domains",
+  "summary": "Delete a glue record",
+  "scope": "domains:dns:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "domainId",
+   "host"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.dns.sync",
+  "id": "post_v1_domains_domainId_dns_sync",
+  "method": "POST",
+  "path": "/v1/domains/{domainId}/dns/sync",
+  "tag": "Domains",
+  "summary": "Publish the DNS zone again",
+  "scope": "domains:dns:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.dns.retry",
+  "id": "post_v1_domains_domainId_dns_recordId_retry",
+  "method": "POST",
+  "path": "/v1/domains/{domainId}/dns/{recordId}/retry",
+  "tag": "Domains",
+  "summary": "Retry a DNS record that failed to publish",
+  "scope": "domains:dns:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "domainId",
+   "recordId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.legacy.list",
+  "id": "get_v1_domains_legacy",
+  "method": "GET",
+  "path": "/v1/domains/legacy",
+  "tag": "Legacy Domains",
+  "summary": "List legacy domains",
+  "scope": "domains:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.legacy.read",
+  "id": "get_v1_domains_legacy_domainId",
+  "method": "GET",
+  "path": "/v1/domains/legacy/{domainId}",
+  "tag": "Legacy Domains",
+  "summary": "Read a legacy domain",
+  "scope": "domains:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.legacy.dns.list",
+  "id": "get_v1_domains_legacy_domainId_dns",
+  "method": "GET",
+  "path": "/v1/domains/legacy/{domainId}/dns",
+  "tag": "Legacy Domains",
+  "summary": "List DNS records",
+  "scope": "domains:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [
+   {
+    "name": "take",
+    "type": "integer",
+    "required": false
+   },
+   {
+    "name": "skip",
+    "type": "integer",
+    "required": false
+   }
+  ],
+  "fields": []
+ },
+ {
+  "name": "domains.legacy.dns.save",
+  "id": "post_v1_domains_legacy_domainId_dns",
+  "method": "POST",
+  "path": "/v1/domains/legacy/{domainId}/dns",
+  "tag": "Legacy Domains",
+  "summary": "Create or update DNS records",
+  "scope": "domains:dns:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "items",
+    "type": "array",
+    "required": true
+   },
+   {
+    "name": "force",
+    "type": "boolean",
+    "required": false
+   }
+  ]
+ },
+ {
+  "name": "domains.legacy.dns.delete",
+  "id": "post_v1_domains_legacy_domainId_dns_delete",
+  "method": "POST",
+  "path": "/v1/domains/legacy/{domainId}/dns/delete",
+  "tag": "Legacy Domains",
+  "summary": "Delete DNS records",
+  "scope": "domains:dns:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "items",
+    "type": "array",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "domains.legacy.nameservers",
+  "id": "put_v1_domains_legacy_domainId_nameservers",
+  "method": "PUT",
+  "path": "/v1/domains/legacy/{domainId}/nameservers",
+  "tag": "Legacy Domains",
+  "summary": "Set name servers",
+  "scope": "domains:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.legacy.privacy",
+  "id": "put_v1_domains_legacy_domainId_privacy",
+  "method": "PUT",
+  "path": "/v1/domains/legacy/{domainId}/privacy",
+  "tag": "Legacy Domains",
+  "summary": "Set WHOIS privacy",
+  "scope": "domains:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.legacy.email_protection",
+  "id": "put_v1_domains_legacy_domainId_email_protection",
+  "method": "PUT",
+  "path": "/v1/domains/legacy/{domainId}/email-protection",
+  "tag": "Legacy Domains",
+  "summary": "Set the protected contact form",
+  "scope": "domains:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "contactForm",
+    "type": "boolean",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "domains.legacy.auto_renew",
+  "id": "put_v1_domains_legacy_domainId_auto_renew",
+  "method": "PUT",
+  "path": "/v1/domains/legacy/{domainId}/auto-renew",
+  "tag": "Legacy Domains",
+  "summary": "Set automatic renewal",
+  "scope": "domains:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.legacy.transfer.status",
+  "id": "get_v1_domains_legacy_domainId_transfer",
+  "method": "GET",
+  "path": "/v1/domains/legacy/{domainId}/transfer",
+  "tag": "Legacy Domains",
+  "summary": "Transfer status",
+  "scope": "domains:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.legacy.transfer.auth_code",
+  "id": "post_v1_domains_legacy_domainId_transfer_auth_code",
+  "method": "POST",
+  "path": "/v1/domains/legacy/{domainId}/transfer/auth-code",
+  "tag": "Legacy Domains",
+  "summary": "Get the transfer authorization code",
+  "scope": "domains:transfer:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.legacy.transfer.lock",
+  "id": "put_v1_domains_legacy_domainId_transfer_lock",
+  "method": "PUT",
+  "path": "/v1/domains/legacy/{domainId}/transfer/lock",
+  "tag": "Legacy Domains",
+  "summary": "Lock or unlock transfers",
+  "scope": "domains:transfer:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.legacy.personal_nameservers.list",
+  "id": "get_v1_domains_legacy_domainId_personal_nameservers",
+  "method": "GET",
+  "path": "/v1/domains/legacy/{domainId}/personal-nameservers",
+  "tag": "Legacy Domains",
+  "summary": "List personal name servers",
+  "scope": "domains:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.legacy.personal_nameservers.update",
+  "id": "put_v1_domains_legacy_domainId_personal_nameservers",
+  "method": "PUT",
+  "path": "/v1/domains/legacy/{domainId}/personal-nameservers",
+  "tag": "Legacy Domains",
+  "summary": "Create or update a personal name server",
+  "scope": "domains:dns:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.legacy.personal_nameservers.delete",
+  "id": "post_v1_domains_legacy_domainId_personal_nameservers_delete",
+  "method": "POST",
+  "path": "/v1/domains/legacy/{domainId}/personal-nameservers/delete",
+  "tag": "Legacy Domains",
+  "summary": "Delete a personal name server",
+  "scope": "domains:dns:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.legacy.contacts.read",
+  "id": "get_v1_domains_legacy_domainId_contacts_contactId",
+  "method": "GET",
+  "path": "/v1/domains/legacy/{domainId}/contacts/{contactId}",
+  "tag": "Legacy Domains",
+  "summary": "Read a domain contact",
+  "scope": "domains:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "domainId",
+   "contactId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.legacy.contacts.save",
+  "id": "post_v1_domains_legacy_domainId_contacts",
+  "method": "POST",
+  "path": "/v1/domains/legacy/{domainId}/contacts",
+  "tag": "Legacy Domains",
+  "summary": "Save a contact and assign it to the domain",
+  "scope": "domains:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "role",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "contact",
+    "type": "object",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "domains.legacy.renew",
+  "id": "post_v1_domains_legacy_domainId_renew",
+  "method": "POST",
+  "path": "/v1/domains/legacy/{domainId}/renew",
+  "tag": "Legacy Domains",
+  "summary": "Renew, paid from account credit",
+  "scope": "orders:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "years",
+    "type": "integer",
+    "required": true
+   },
+   {
+    "name": "confirmationPhrase",
+    "type": "string",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "domains.legacy.restore",
+  "id": "post_v1_domains_legacy_domainId_restore",
+  "method": "POST",
+  "path": "/v1/domains/legacy/{domainId}/restore",
+  "tag": "Legacy Domains",
+  "summary": "Restore an expired domain, paid from account credit",
+  "scope": "orders:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.legacy.cancel_renewal",
+  "id": "post_v1_domains_legacy_domainId_cancel_renewal",
+  "method": "POST",
+  "path": "/v1/domains/legacy/{domainId}/cancel-renewal",
+  "tag": "Legacy Domains",
+  "summary": "Let the domain expire at the end of its term",
+  "scope": "domains:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "domains.legacy.keep",
+  "id": "post_v1_domains_legacy_domainId_keep",
+  "method": "POST",
+  "path": "/v1/domains/legacy/{domainId}/keep",
+  "tag": "Legacy Domains",
+  "summary": "Keep a domain whose renewal was cancelled",
+  "scope": "domains:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "domainId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "email.dashboard",
+  "id": "get_v1_email_dashboard",
+  "method": "GET",
+  "path": "/v1/email/dashboard",
+  "tag": "Email Hosting",
+  "summary": "Email Hosting services, mailboxes and notifications",
+  "scope": "email:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "email.catalog",
+  "id": "get_v1_email_catalog",
+  "method": "GET",
+  "path": "/v1/email/catalog",
+  "tag": "Email Hosting",
+  "summary": "Email Hosting plans",
+  "scope": "email:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "email.transactions",
+  "id": "get_v1_email_transactions",
+  "method": "GET",
+  "path": "/v1/email/transactions",
+  "tag": "Email Hosting",
+  "summary": "Email Hosting payments",
+  "scope": "email:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "email.services.renew",
+  "id": "post_v1_email_services_serviceId_renew",
+  "method": "POST",
+  "path": "/v1/email/services/{serviceId}/renew",
+  "tag": "Email Hosting",
+  "summary": "Renew an Email Hosting service, paid from account credit",
+  "scope": "orders:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "email.services.auto_renew",
+  "id": "put_v1_email_services_serviceId_auto_renew",
+  "method": "PUT",
+  "path": "/v1/email/services/{serviceId}/auto-renew",
+  "tag": "Email Hosting",
+  "summary": "Set automatic renewal",
+  "scope": "email:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "enabled",
+    "type": "boolean",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "email.services.cancel",
+  "id": "post_v1_email_services_serviceId_cancellation",
+  "method": "POST",
+  "path": "/v1/email/services/{serviceId}/cancellation",
+  "tag": "Email Hosting",
+  "summary": "Cancel at the end of the term",
+  "scope": "email:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "email.services.keep",
+  "id": "delete_v1_email_services_serviceId_cancellation",
+  "method": "DELETE",
+  "path": "/v1/email/services/{serviceId}/cancellation",
+  "tag": "Email Hosting",
+  "summary": "Withdraw a cancellation",
+  "scope": "email:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "email.services.dns",
+  "id": "get_v1_email_services_serviceId_dns",
+  "method": "GET",
+  "path": "/v1/email/services/{serviceId}/dns",
+  "tag": "Email Hosting",
+  "summary": "DNS records to publish",
+  "scope": "email:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "email.services.dns.verify",
+  "id": "post_v1_email_services_serviceId_dns_verify",
+  "method": "POST",
+  "path": "/v1/email/services/{serviceId}/dns/verify",
+  "tag": "Email Hosting",
+  "summary": "Verify the DNS records",
+  "scope": "email:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "email.services.dns.help",
+  "id": "post_v1_email_services_serviceId_dns_help",
+  "method": "POST",
+  "path": "/v1/email/services/{serviceId}/dns/help",
+  "tag": "Email Hosting",
+  "summary": "Email the DNS instructions",
+  "scope": "email:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "email.mailboxes.create",
+  "id": "post_v1_email_services_serviceId_mailboxes",
+  "method": "POST",
+  "path": "/v1/email/services/{serviceId}/mailboxes",
+  "tag": "Email Hosting",
+  "summary": "Create a mailbox",
+  "scope": "email:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "localPart",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "password",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "displayName",
+    "type": "string",
+    "required": false
+   }
+  ]
+ },
+ {
+  "name": "email.mailboxes.delete",
+  "id": "delete_v1_email_mailboxes_mailboxId",
+  "method": "DELETE",
+  "path": "/v1/email/mailboxes/{mailboxId}",
+  "tag": "Email Hosting",
+  "summary": "Delete a mailbox",
+  "scope": "email:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "mailboxId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "email.mailboxes.password",
+  "id": "post_v1_email_mailboxes_mailboxId_password",
+  "method": "POST",
+  "path": "/v1/email/mailboxes/{mailboxId}/password",
+  "tag": "Email Hosting",
+  "summary": "Change a mailbox password",
+  "scope": "email:credentials:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "mailboxId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "password",
+    "type": "string",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "email.mailboxes.storage.quote",
+  "id": "post_v1_email_mailboxes_mailboxId_storage_quote",
+  "method": "POST",
+  "path": "/v1/email/mailboxes/{mailboxId}/storage/quote",
+  "tag": "Email Hosting",
+  "summary": "Price of more mailbox storage",
+  "scope": "email:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "mailboxId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "email.mailboxes.storage.add",
+  "id": "post_v1_email_mailboxes_mailboxId_storage",
+  "method": "POST",
+  "path": "/v1/email/mailboxes/{mailboxId}/storage",
+  "tag": "Email Hosting",
+  "summary": "Add mailbox storage, paid from account credit",
+  "scope": "orders:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "mailboxId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "email.forwarders.list",
+  "id": "get_v1_email_mailboxes_mailboxId_forwarders",
+  "method": "GET",
+  "path": "/v1/email/mailboxes/{mailboxId}/forwarders",
+  "tag": "Email Hosting",
+  "summary": "List forwarders of a mailbox",
+  "scope": "email:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "mailboxId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "email.forwarders.add",
+  "id": "post_v1_email_mailboxes_mailboxId_forwarders",
+  "method": "POST",
+  "path": "/v1/email/mailboxes/{mailboxId}/forwarders",
+  "tag": "Email Hosting",
+  "summary": "Add a forwarder",
+  "scope": "email:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "mailboxId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "destination",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "keepCopy",
+    "type": "boolean",
+    "required": false
+   }
+  ]
+ },
+ {
+  "name": "email.forwarders.remove",
+  "id": "delete_v1_email_mailboxes_mailboxId_forwarders",
+  "method": "DELETE",
+  "path": "/v1/email/mailboxes/{mailboxId}/forwarders",
+  "tag": "Email Hosting",
+  "summary": "Remove a forwarder",
+  "scope": "email:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "mailboxId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "destination",
+    "type": "string",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "email.aliases.list",
+  "id": "get_v1_email_services_serviceId_aliases",
+  "method": "GET",
+  "path": "/v1/email/services/{serviceId}/aliases",
+  "tag": "Email Hosting",
+  "summary": "List aliases",
+  "scope": "email:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "email.aliases.create",
+  "id": "post_v1_email_services_serviceId_aliases",
+  "method": "POST",
+  "path": "/v1/email/services/{serviceId}/aliases",
+  "tag": "Email Hosting",
+  "summary": "Create an alias",
+  "scope": "email:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "localPart",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "destinations",
+    "type": "array",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "email.aliases.delete",
+  "id": "delete_v1_email_services_serviceId_aliases",
+  "method": "DELETE",
+  "path": "/v1/email/services/{serviceId}/aliases",
+  "tag": "Email Hosting",
+  "summary": "Delete an alias",
+  "scope": "email:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "email",
+    "type": "string",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "email.notifications.read",
+  "id": "post_v1_email_notifications_id_read",
+  "method": "POST",
+  "path": "/v1/email/notifications/{id}/read",
+  "tag": "Email Hosting",
+  "summary": "Mark an Email Hosting notification as read",
+  "scope": "email:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "id"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "email.storage.quote",
+  "id": "post_v1_email_storage_quote",
+  "method": "POST",
+  "path": "/v1/email/storage/quote",
+  "tag": "Email Hosting",
+  "summary": "Price of more service storage",
+  "scope": "email:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "email.storage.add",
+  "id": "post_v1_email_storage",
+  "method": "POST",
+  "path": "/v1/email/storage",
+  "tag": "Email Hosting",
+  "summary": "Add service storage, paid from account credit",
+  "scope": "orders:write",
+  "write": true,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "hosting.catalog",
+  "id": "get_v1_hosting_catalog",
+  "method": "GET",
+  "path": "/v1/hosting/catalog",
+  "tag": "Shared Hosting",
+  "summary": "Shared Hosting plans",
+  "scope": "hosting:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "hosting.domain_check",
+  "id": "post_v1_hosting_domain_check",
+  "method": "POST",
+  "path": "/v1/hosting/domain-check",
+  "tag": "Shared Hosting",
+  "summary": "Check a domain for a new hosting account",
+  "scope": "hosting:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "hosting.bootstrap",
+  "id": "get_v1_hosting_bootstrap",
+  "method": "GET",
+  "path": "/v1/hosting/bootstrap",
+  "tag": "Shared Hosting",
+  "summary": "Plans, prices and options for ordering",
+  "scope": "hosting:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "hosting.quote",
+  "id": "post_v1_hosting_quote",
+  "method": "POST",
+  "path": "/v1/hosting/quote",
+  "tag": "Shared Hosting",
+  "summary": "Price of a hosting order",
+  "scope": "hosting:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "hosting.dns",
+  "id": "post_v1_hosting_dns",
+  "method": "POST",
+  "path": "/v1/hosting/dns",
+  "tag": "Shared Hosting",
+  "summary": "DNS records to point a domain at a hosting account",
+  "scope": "hosting:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "hosting.services.invoices",
+  "id": "get_v1_hosting_services_serviceId_invoices",
+  "method": "GET",
+  "path": "/v1/hosting/services/{serviceId}/invoices",
+  "tag": "Shared Hosting",
+  "summary": "Invoices of a hosting service",
+  "scope": "hosting:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "hosting.services.credentials",
+  "id": "get_v1_hosting_services_serviceId_credentials",
+  "method": "GET",
+  "path": "/v1/hosting/services/{serviceId}/credentials",
+  "tag": "Shared Hosting",
+  "summary": "Panel user name of a hosting service",
+  "scope": "hosting:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "hosting.services.credentials.reveal",
+  "id": "post_v1_hosting_services_serviceId_credentials_reveal",
+  "method": "POST",
+  "path": "/v1/hosting/services/{serviceId}/credentials/reveal",
+  "tag": "Shared Hosting",
+  "summary": "Reveal the panel password",
+  "scope": "hosting:credentials:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "hosting.services.credentials.reset",
+  "id": "post_v1_hosting_services_serviceId_credentials_reset",
+  "method": "POST",
+  "path": "/v1/hosting/services/{serviceId}/credentials/reset",
+  "tag": "Shared Hosting",
+  "summary": "Reset the panel password",
+  "scope": "hosting:credentials:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "hosting.services.renew",
+  "id": "post_v1_hosting_services_serviceId_renew",
+  "method": "POST",
+  "path": "/v1/hosting/services/{serviceId}/renew",
+  "tag": "Shared Hosting",
+  "summary": "Renew, paid from account credit",
+  "scope": "orders:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "billingMonths",
+    "type": "integer",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "hosting.services.auto_renew",
+  "id": "put_v1_hosting_services_serviceId_auto_renew",
+  "method": "PUT",
+  "path": "/v1/hosting/services/{serviceId}/auto-renew",
+  "tag": "Shared Hosting",
+  "summary": "Set automatic renewal",
+  "scope": "hosting:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "enabled",
+    "type": "boolean",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "hosting.services.storage.quote",
+  "id": "post_v1_hosting_services_serviceId_storage_quote",
+  "method": "POST",
+  "path": "/v1/hosting/services/{serviceId}/storage/quote",
+  "tag": "Shared Hosting",
+  "summary": "Price of more storage",
+  "scope": "hosting:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "hosting.services.storage.add",
+  "id": "post_v1_hosting_services_serviceId_storage",
+  "method": "POST",
+  "path": "/v1/hosting/services/{serviceId}/storage",
+  "tag": "Shared Hosting",
+  "summary": "Add storage, paid from account credit",
+  "scope": "orders:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "hosting.services.upgrade.quote",
+  "id": "post_v1_hosting_services_serviceId_upgrade_quote",
+  "method": "POST",
+  "path": "/v1/hosting/services/{serviceId}/upgrade/quote",
+  "tag": "Shared Hosting",
+  "summary": "Price of a plan upgrade",
+  "scope": "hosting:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "hosting.services.upgrade",
+  "id": "post_v1_hosting_services_serviceId_upgrade",
+  "method": "POST",
+  "path": "/v1/hosting/services/{serviceId}/upgrade",
+  "tag": "Shared Hosting",
+  "summary": "Upgrade the plan, paid from account credit",
+  "scope": "orders:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "hosting.services.downgrade.quote",
+  "id": "post_v1_hosting_services_serviceId_downgrade_quote",
+  "method": "POST",
+  "path": "/v1/hosting/services/{serviceId}/downgrade/quote",
+  "tag": "Shared Hosting",
+  "summary": "Effect of a plan downgrade",
+  "scope": "hosting:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "hosting.services.downgrade",
+  "id": "post_v1_hosting_services_serviceId_downgrade",
+  "method": "POST",
+  "path": "/v1/hosting/services/{serviceId}/downgrade",
+  "tag": "Shared Hosting",
+  "summary": "Downgrade the plan",
+  "scope": "orders:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "hosting.cancellation.bootstrap",
+  "id": "get_v1_hosting_cancellation",
+  "method": "GET",
+  "path": "/v1/hosting/cancellation",
+  "tag": "Shared Hosting",
+  "summary": "Cancellation options",
+  "scope": "hosting:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "hosting.services.cancel",
+  "id": "post_v1_hosting_services_serviceId_cancellation",
+  "method": "POST",
+  "path": "/v1/hosting/services/{serviceId}/cancellation",
+  "tag": "Shared Hosting",
+  "summary": "Cancel a hosting service",
+  "scope": "hosting:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "reason",
+    "type": "string",
+    "required": false
+   }
+  ]
+ },
+ {
+  "name": "hosting.services.keep",
+  "id": "delete_v1_hosting_services_serviceId_cancellation",
+  "method": "DELETE",
+  "path": "/v1/hosting/services/{serviceId}/cancellation",
+  "tag": "Shared Hosting",
+  "summary": "Withdraw a cancellation",
+  "scope": "hosting:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "hosting.reseller.bootstrap",
+  "id": "get_v1_hosting_reseller_bootstrap",
+  "method": "GET",
+  "path": "/v1/hosting/reseller/bootstrap",
+  "tag": "Shared Hosting",
+  "summary": "Reseller Hosting plans and options",
+  "scope": "hosting:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "hosting.reseller.quote",
+  "id": "post_v1_hosting_reseller_quote",
+  "method": "POST",
+  "path": "/v1/hosting/reseller/quote",
+  "tag": "Shared Hosting",
+  "summary": "Price of a Reseller Hosting order",
+  "scope": "hosting:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "hosting.reseller.purchase",
+  "id": "post_v1_hosting_reseller_services",
+  "method": "POST",
+  "path": "/v1/hosting/reseller/services",
+  "tag": "Shared Hosting",
+  "summary": "Buy a Reseller Hosting plan, paid from account credit",
+  "scope": "orders:write",
+  "write": true,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": [
+   {
+    "name": "planCode",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "primaryDomain",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "billingMonths",
+    "type": "integer",
+    "required": false
+   },
+   {
+    "name": "promoCode",
+    "type": "string",
+    "required": false
+   }
+  ]
+ },
+ {
+  "name": "hosting.reseller.renew",
+  "id": "post_v1_hosting_reseller_services_serviceId_renew",
+  "method": "POST",
+  "path": "/v1/hosting/reseller/services/{serviceId}/renew",
+  "tag": "Shared Hosting",
+  "summary": "Renew Reseller Hosting, paid from account credit",
+  "scope": "orders:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "billingMonths",
+    "type": "integer",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "partner.status",
+  "id": "get_v1_partner_status",
+  "method": "GET",
+  "path": "/v1/partner/status",
+  "tag": "Partner and Reseller",
+  "summary": "Partner status",
+  "scope": "reseller:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "partner.activate",
+  "id": "post_v1_partner_activate",
+  "method": "POST",
+  "path": "/v1/partner/activate",
+  "tag": "Partner and Reseller",
+  "summary": "Activate the partner account once the agreement is signed",
+  "scope": "orders:write",
+  "write": true,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "partner.agreements.list",
+  "id": "get_v1_partner_agreements",
+  "method": "GET",
+  "path": "/v1/partner/agreements",
+  "tag": "Partner and Reseller",
+  "summary": "Partner agreements",
+  "scope": "reseller:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "partner.agreements.read",
+  "id": "get_v1_partner_agreements_id",
+  "method": "GET",
+  "path": "/v1/partner/agreements/{id}",
+  "tag": "Partner and Reseller",
+  "summary": "Read a partner agreement",
+  "scope": "reseller:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "id"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "reseller.catalog",
+  "id": "get_v1_reseller_catalog",
+  "method": "GET",
+  "path": "/v1/reseller/catalog",
+  "tag": "Partner and Reseller",
+  "summary": "Reseller plans with the partner discount",
+  "scope": "reseller:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "reseller.quote",
+  "id": "post_v1_reseller_quote",
+  "method": "POST",
+  "path": "/v1/reseller/quote",
+  "tag": "Partner and Reseller",
+  "summary": "Price of a reseller order",
+  "scope": "reseller:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "reseller.orders.list",
+  "id": "get_v1_reseller_orders",
+  "method": "GET",
+  "path": "/v1/reseller/orders",
+  "tag": "Partner and Reseller",
+  "summary": "Reseller orders",
+  "scope": "reseller:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "reseller.orders.create",
+  "id": "post_v1_reseller_orders",
+  "method": "POST",
+  "path": "/v1/reseller/orders",
+  "tag": "Partner and Reseller",
+  "summary": "Order a reseller plan, paid from account credit",
+  "scope": "orders:write",
+  "write": true,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "reseller.orders.renew",
+  "id": "post_v1_reseller_orders_orderId_renew",
+  "method": "POST",
+  "path": "/v1/reseller/orders/{orderId}/renew",
+  "tag": "Partner and Reseller",
+  "summary": "Renew a reseller order, paid from account credit",
+  "scope": "orders:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "orderId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "reseller.orders.auto_renew",
+  "id": "put_v1_reseller_orders_orderId_auto_renew",
+  "method": "PUT",
+  "path": "/v1/reseller/orders/{orderId}/auto-renew",
+  "tag": "Partner and Reseller",
+  "summary": "Set automatic renewal of a reseller order",
+  "scope": "reseller:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "orderId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "autoRenew",
+    "type": "boolean",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "reseller.orders.cancel",
+  "id": "post_v1_reseller_orders_orderId_cancel",
+  "method": "POST",
+  "path": "/v1/reseller/orders/{orderId}/cancel",
+  "tag": "Partner and Reseller",
+  "summary": "Cancel a reseller order at the end of its term",
+  "scope": "reseller:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "orderId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "reseller.pools.list",
+  "id": "get_v1_reseller_pools",
+  "method": "GET",
+  "path": "/v1/reseller/pools",
+  "tag": "Partner and Reseller",
+  "summary": "VPS pools and their instances",
+  "scope": "reseller:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "reseller.pools.vps.create",
+  "id": "post_v1_reseller_pools_poolId_vps",
+  "method": "POST",
+  "path": "/v1/reseller/pools/{poolId}/vps",
+  "tag": "Partner and Reseller",
+  "summary": "Create a VPS in a pool",
+  "scope": "reseller:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "poolId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "hostname",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "distro",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "ramMb",
+    "type": "integer",
+    "required": true
+   },
+   {
+    "name": "vcpu",
+    "type": "integer",
+    "required": true
+   },
+   {
+    "name": "diskGb",
+    "type": "integer",
+    "required": true
+   },
+   {
+    "name": "rootPassword",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "sshKey",
+    "type": "string",
+    "required": false
+   }
+  ]
+ },
+ {
+  "name": "reseller.pools.vps.delete",
+  "id": "delete_v1_reseller_pools_poolId_vps_instanceId",
+  "method": "DELETE",
+  "path": "/v1/reseller/pools/{poolId}/vps/{instanceId}",
+  "tag": "Partner and Reseller",
+  "summary": "Delete a pool VPS and its data",
+  "scope": "lxc:reinstall",
+  "write": true,
+  "public": false,
+  "params": [
+   "poolId",
+   "instanceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "reseller.vps.action",
+  "id": "post_v1_reseller_vps_instanceId_actions",
+  "method": "POST",
+  "path": "/v1/reseller/vps/{instanceId}/actions",
+  "tag": "Partner and Reseller",
+  "summary": "Start, stop or restart a pool VPS",
+  "scope": "lxc:power:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "instanceId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "vpsAction",
+    "type": "string",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "reseller.vps.password",
+  "id": "post_v1_reseller_vps_instanceId_password",
+  "method": "POST",
+  "path": "/v1/reseller/vps/{instanceId}/password",
+  "tag": "Partner and Reseller",
+  "summary": "Set the root password of a pool VPS",
+  "scope": "lxc:credentials:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "instanceId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "password",
+    "type": "string",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "reseller.vps.terminal",
+  "id": "post_v1_reseller_vps_instanceId_terminal",
+  "method": "POST",
+  "path": "/v1/reseller/vps/{instanceId}/terminal",
+  "tag": "Partner and Reseller",
+  "summary": "Open a web terminal on a pool VPS",
+  "scope": "lxc:terminal:access",
+  "write": true,
+  "public": false,
+  "params": [
+   "instanceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "reseller.vps.domains.list",
+  "id": "get_v1_reseller_vps_instanceId_domains",
+  "method": "GET",
+  "path": "/v1/reseller/vps/{instanceId}/domains",
+  "tag": "Partner and Reseller",
+  "summary": "Domains routed to a pool VPS",
+  "scope": "reseller:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "instanceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "reseller.vps.domains.add",
+  "id": "post_v1_reseller_vps_instanceId_domains",
+  "method": "POST",
+  "path": "/v1/reseller/vps/{instanceId}/domains",
+  "tag": "Partner and Reseller",
+  "summary": "Route a domain to the VPS",
+  "scope": "reseller:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "instanceId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "domain",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "targetPort",
+    "type": "integer",
+    "required": false
+   },
+   {
+    "name": "free",
+    "type": "boolean",
+    "required": false
+   }
+  ]
+ },
+ {
+  "name": "reseller.vps.domains.check",
+  "id": "post_v1_reseller_vps_instanceId_domains_check",
+  "method": "POST",
+  "path": "/v1/reseller/vps/{instanceId}/domains/check",
+  "tag": "Partner and Reseller",
+  "summary": "Check that a domain points at the VPS",
+  "scope": "reseller:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "instanceId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "domain",
+    "type": "string",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "reseller.vps.domains.update",
+  "id": "put_v1_reseller_vps_instanceId_domains_domainId",
+  "method": "PUT",
+  "path": "/v1/reseller/vps/{instanceId}/domains/{domainId}",
+  "tag": "Partner and Reseller",
+  "summary": "Change the target port of a routed domain",
+  "scope": "reseller:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "instanceId",
+   "domainId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "targetPort",
+    "type": "integer",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "reseller.vps.domains.delete",
+  "id": "delete_v1_reseller_vps_instanceId_domains_domainId",
+  "method": "DELETE",
+  "path": "/v1/reseller/vps/{instanceId}/domains/{domainId}",
+  "tag": "Partner and Reseller",
+  "summary": "Stop routing a domain to the VPS",
+  "scope": "reseller:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "instanceId",
+   "domainId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "affiliate.read",
+  "id": "get_v1_affiliate",
+  "method": "GET",
+  "path": "/v1/affiliate",
+  "tag": "Affiliate",
+  "summary": "Affiliate account and earnings",
+  "scope": "affiliate:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "affiliate.program",
+  "id": "get_v1_affiliate_program",
+  "method": "GET",
+  "path": "/v1/affiliate/program",
+  "tag": "Affiliate",
+  "summary": "Affiliate program terms and status",
+  "scope": "affiliate:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "affiliate.payouts.list",
+  "id": "get_v1_affiliate_payouts",
+  "method": "GET",
+  "path": "/v1/affiliate/payouts",
+  "tag": "Affiliate",
+  "summary": "Payouts and payout methods",
+  "scope": "affiliate:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "affiliate.payouts.request",
+  "id": "post_v1_affiliate_payouts",
+  "method": "POST",
+  "path": "/v1/affiliate/payouts",
+  "tag": "Affiliate",
+  "summary": "Request a payout to a payout method set up in the dashboard",
+  "scope": "affiliate:payouts:write",
+  "write": true,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": [
+   {
+    "name": "methodId",
+    "type": "string",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "lxc.domains.list",
+  "id": "get_v1_lxc_instances_serviceId_domains",
+  "method": "GET",
+  "path": "/v1/lxc/instances/{serviceId}/domains",
+  "tag": "LXC",
+  "summary": "Web domains routed to the VPS, the free subdomain limit and the IPv4 to point at",
+  "scope": "lxc:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "lxc.domains.create",
+  "id": "post_v1_lxc_instances_serviceId_domains",
+  "method": "POST",
+  "path": "/v1/lxc/instances/{serviceId}/domains",
+  "tag": "LXC",
+  "summary": "Route a domain, or a free KmerHosting subdomain (free: true), to a port of the VPS with HTTPS",
+  "scope": "domains:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "domain",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "free",
+    "type": "boolean",
+    "required": false
+   },
+   {
+    "name": "targetPort",
+    "type": "integer",
+    "required": false
+   }
+  ]
+ },
+ {
+  "name": "lxc.domains.check",
+  "id": "post_v1_lxc_instances_serviceId_domains_check",
+  "method": "POST",
+  "path": "/v1/lxc/instances/{serviceId}/domains/check",
+  "tag": "LXC",
+  "summary": "Check where a domain points compared with the VPS",
+  "scope": "lxc:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "domain",
+    "type": "string",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "lxc.domains.update",
+  "id": "patch_v1_lxc_instances_serviceId_domains_id",
+  "method": "PATCH",
+  "path": "/v1/lxc/instances/{serviceId}/domains/{id}",
+  "tag": "LXC",
+  "summary": "Change the internal port a domain route points to",
+  "scope": "domains:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId",
+   "id"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "targetPort",
+    "type": "integer",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "lxc.domains.delete",
+  "id": "delete_v1_lxc_instances_serviceId_domains_id",
+  "method": "DELETE",
+  "path": "/v1/lxc/instances/{serviceId}/domains/{id}",
+  "tag": "LXC",
+  "summary": "Remove a domain route",
+  "scope": "domains:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId",
+   "id"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "lxc.upgrade.quote",
+  "id": "post_v1_lxc_instances_serviceId_upgrade_quote",
+  "method": "POST",
+  "path": "/v1/lxc/instances/{serviceId}/upgrade/quote",
+  "tag": "LXC",
+  "summary": "Price of an upgrade to a bigger plan",
+  "scope": "lxc:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "targetPlan",
+    "type": "string",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "lxc.upgrade.purchase",
+  "id": "post_v1_lxc_instances_serviceId_upgrade",
+  "method": "POST",
+  "path": "/v1/lxc/instances/{serviceId}/upgrade",
+  "tag": "LXC",
+  "summary": "Upgrade the VPS to a bigger plan, paid from the account credit",
+  "scope": "orders:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "targetPlan",
+    "type": "string",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "lxc.storage.quote",
+  "id": "post_v1_lxc_instances_serviceId_storage_quote",
+  "method": "POST",
+  "path": "/v1/lxc/instances/{serviceId}/storage/quote",
+  "tag": "LXC",
+  "summary": "Price of extra storage blocks",
+  "scope": "lxc:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "blocks",
+    "type": "integer",
+    "required": false
+   }
+  ]
+ },
+ {
+  "name": "lxc.storage.purchase",
+  "id": "post_v1_lxc_instances_serviceId_storage",
+  "method": "POST",
+  "path": "/v1/lxc/instances/{serviceId}/storage",
+  "tag": "LXC",
+  "summary": "Add storage blocks, paid from the account credit",
+  "scope": "orders:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "blocks",
+    "type": "integer",
+    "required": false
+   }
+  ]
+ },
+ {
+  "name": "lxc.ssh_keys.list",
+  "id": "get_v1_lxc_instances_serviceId_ssh_keys",
+  "method": "GET",
+  "path": "/v1/lxc/instances/{serviceId}/ssh-keys",
+  "tag": "LXC",
+  "summary": "SSH keys allowed on the VPS",
+  "scope": "lxc:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "lxc.ssh_keys.add",
+  "id": "post_v1_lxc_instances_serviceId_ssh_keys",
+  "method": "POST",
+  "path": "/v1/lxc/instances/{serviceId}/ssh-keys",
+  "tag": "LXC",
+  "summary": "Allow an SSH public key on the VPS",
+  "scope": "lxc:credentials:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "publicKey",
+    "type": "string",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "lxc.ssh_keys.remove",
+  "id": "post_v1_lxc_instances_serviceId_ssh_keys_remove",
+  "method": "POST",
+  "path": "/v1/lxc/instances/{serviceId}/ssh-keys/remove",
+  "tag": "LXC",
+  "summary": "Remove an SSH key by its fingerprint",
+  "scope": "lxc:credentials:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "fingerprint",
+    "type": "string",
+    "required": true
+   }
+  ]
+ }
+]

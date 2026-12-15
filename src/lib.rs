@@ -4,6 +4,7 @@
 pub mod client;
 pub mod http;
 pub mod js;
+pub mod operations;
 pub mod protocol;
 pub mod schemas;
 pub mod stdio;
