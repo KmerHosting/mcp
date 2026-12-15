@@ -3,3 +3,5 @@ GET https://mcp.kmerhosting.com/health 200 "status":"ok"
 GET https://mcp.kmerhosting.com/.well-known/oauth-protected-resource 200
 # The MCP endpoint refuses anonymous calls
 POST https://mcp.kmerhosting.com/mcp 401
+# The OAuth discovery lists the scopes of the full account API
+GET https://mcp.kmerhosting.com/.well-known/oauth-protected-resource 200 "orders:write"
