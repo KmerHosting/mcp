@@ -4,14 +4,10 @@ Run the database and Edge Function changes before starting the VPS service.
 
 ## Supabase
 
-From the Dashboard repository, apply the new migration and deploy the OAuth function:
-
-```bash
-supabase db push
-supabase functions deploy dashboard-mcp-oauth
-```
-
-From the API repository, apply `supabase/migrations/0003_oauth_access_tokens.sql` to the same Supabase project. It adds the API-side OAuth usage, rate-limit and idempotency tables.
+The OAuth function `dashboard-mcp-oauth` and its migrations are in the private
+KmerHosting/kmerhosting-supabase (`supabase/`, and `api/migrations/0003_oauth_access_tokens.sql`).
+Both are already in production; a new Supabase project gets them from that repository's
+`deploy-supabase.yml`.
 
 The OAuth function must use the existing Dash secrets `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. Do not copy either secret into the MCP repository.
 

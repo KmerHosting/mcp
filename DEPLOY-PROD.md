@@ -1,5 +1,9 @@
 # Production cutover: mcp.kmerhosting.com
 
+> **New server from zero:** follow `NEW-SERVER.md` in the private `KmerHosting/kmerhosting-supabase`
+> (what runs where, ports, DNS, values to copy, final checks). This file covers the switch on the
+> current server.
+
 The Rust server is a drop-in replacement for the Bun one: same tools, OAuth flow, environment file,
 user and port. It starts on port 28791 next to the running server, nginx switches only after the
 health checks pass, and the Bun server keeps running so one nginx reload rolls back.
