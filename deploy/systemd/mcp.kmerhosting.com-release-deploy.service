@@ -1,0 +1,12 @@
+# Installs the latest GitHub release of mcp.kmerhosting.com: download, SHA-256 check, switch, health check,
+# switch back on failure. No compiler on the server. Started by mcp.kmerhosting.com-release-deploy.timer,
+# or by hand: systemctl start mcp.kmerhosting.com-release-deploy (journalctl -u mcp.kmerhosting.com-release-deploy).
+[Unit]
+Description=Deploy the latest mcp.kmerhosting.com release from GitHub
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/kh-release-deploy /etc/kmerhosting/mcp.kmerhosting.com.release.env
+TimeoutStartSec=10min

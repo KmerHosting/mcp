@@ -1,0 +1,12 @@
+[Unit]
+Description=Check GitHub for a new mcp.kmerhosting.com release every five minutes
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=5min
+RandomizedDelaySec=30s
+Persistent=true
+Unit=mcp.kmerhosting.com-release-deploy.service
+
+[Install]
+WantedBy=timers.target

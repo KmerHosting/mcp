@@ -113,15 +113,42 @@ cp -a /root/mcp.nginx.before-rust "$site" && nginx -t && systemctl reload nginx
 
 ## 5. Finish (after 48 hours without problems)
 
+The Rust build moves to the usual folder, unit and port (a restart of a few seconds), and the
+Bun folder and unit are kept aside to go back if ever needed.
+
 ```sh
-cp -a /etc/systemd/system/mcp.kmerhosting.com.service /root/mcp.kmerhosting.com.service.bun
+old=$(systemctl show -p FragmentPath --value mcp.kmerhosting.com.service); echo "$old"
+cp -a "$old" /root/mcp.kmerhosting.com.service.bun
 systemctl stop mcp.kmerhosting.com.service
 mv /opt/mcp.kmerhosting.com /opt/mcp.kmerhosting.com-bun && mv /opt/mcp.kmerhosting.com-rust /opt/mcp.kmerhosting.com
-install -m 0644 /opt/mcp.kmerhosting.com/deploy/mcp.kmerhosting.com.service /opt/mcp.kmerhosting.com/deploy/mcp.kmerhosting.com-auto-deploy.* /etc/systemd/system/
-install -m 0755 /opt/mcp.kmerhosting.com/deploy/mcp.kmerhosting.com-deploy /usr/local/sbin/mcp.kmerhosting.com-deploy
+sed -e 's#/opt/mcp.kmerhosting.com-rust#/opt/mcp.kmerhosting.com#g' -e 's#MCP_HTTP_PORT=28791 #MCP_HTTP_PORT=8791 #' -e 's# (Rust, cutover)##' \
+    /etc/systemd/system/mcp.kmerhosting.com-rust.service > "$old"
 systemctl daemon-reload && systemctl start mcp.kmerhosting.com.service
 curl -fsS http://127.0.0.1:8791/health
+site=$(readlink -f "$(grep -Rl 'server_name mcp.kmerhosting.com' /etc/nginx/sites-enabled/ /etc/nginx/conf.d/ | head -n1)")
 sed -i 's#proxy_pass http://127.0.0.1:28791#proxy_pass http://127.0.0.1:8791#g' "$site"
 nginx -t && systemctl reload nginx
-systemctl disable --now mcp.kmerhosting.com-rust && systemctl enable --now mcp.kmerhosting.com-auto-deploy.timer
+systemctl disable --now mcp.kmerhosting.com-rust && rm /etc/systemd/system/mcp.kmerhosting.com-rust.service && systemctl daemon-reload
 ```
+
+## Updates from GitHub releases (after the finish)
+
+Each release that Release Please publishes gets a static build attached by GitHub Actions
+(`artifacts.yml`). The server only downloads it: no compiler, no checkout, no token (public
+repository). The timer checks every five minutes; a release whose health check fails is switched
+back at once and not retried.
+
+```sh
+cd /opt/mcp.kmerhosting.com                         # the unpacked release (or a checkout) that holds deploy/
+install -d -m 0755 /etc/kmerhosting
+install -m 0755 deploy/release-deploy.sh /usr/local/sbin/kh-release-deploy
+install -m 0644 deploy/mcp.kmerhosting.com.release.env /etc/kmerhosting/
+install -m 0644 deploy/systemd/mcp.kmerhosting.com-release-deploy.service deploy/systemd/mcp.kmerhosting.com-release-deploy.timer /etc/systemd/system/
+systemctl daemon-reload && systemctl enable --now mcp.kmerhosting.com-release-deploy.timer
+systemctl start mcp.kmerhosting.com-release-deploy && journalctl -u mcp.kmerhosting.com-release-deploy -n 20 --no-pager
+```
+
+Check the paths in `/etc/kmerhosting/mcp.kmerhosting.com.release.env` against the server first. To install a
+given release by hand: `kh-release-deploy /etc/kmerhosting/mcp.kmerhosting.com.release.env v1.2.3`; to retry a
+release that failed here: add `KH_FORCE=1` in front. To pause updates:
+`systemctl disable --now mcp.kmerhosting.com-release-deploy.timer`.

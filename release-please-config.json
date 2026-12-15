@@ -1,0 +1,17 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "bootstrap-sha": "f5e7dd6eda4124148deadba18322b63afcb99b8a",
+  "packages": {
+    ".": {
+      "release-type": "simple",
+      "package-name": "kmerhosting-mcp",
+      "include-component-in-tag": false,
+      "include-v-in-tag": true,
+      "changelog-path": "CHANGELOG.md",
+      "extra-files": [
+        { "type": "toml", "path": "Cargo.toml", "jsonpath": "$.package.version" },
+        { "type": "toml", "path": "Cargo.lock", "jsonpath": "$.package[?(@.name.value=='kmerhosting-mcp')].version" }
+      ]
+    }
+  }
+}

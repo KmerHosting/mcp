@@ -1,0 +1,85 @@
+name: Release
+
+# Release Please: prepares the release pull request from Conventional Commits, merges it and publishes
+# the release once CI has passed on main, then builds the release artifacts (artifacts.yml). A server
+# picks a release up with deploy/release-deploy.sh (see DEPLOY-PROD.md).
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mcp-release
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-24.04
+    outputs:
+      release_created: ${{ steps.publish.outputs.release_created || steps.release.outputs.release_created }}
+      tag_name: ${{ steps.publish.outputs.tag_name || steps.release.outputs.tag_name }}
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - name: Prepare or publish release
+        id: release
+        uses: googleapis/release-please-action@v4
+        with:
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+      - name: Auto-merge Release Please pull request
+        id: auto-merge
+        if: steps.release.outputs.prs_created == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
+          RELEASE_PRS: ${{ steps.release.outputs.prs }}
+        run: |
+          set -Eeuo pipefail
+          merged=false
+          while IFS= read -r pr; do
+            [[ -n "$pr" ]] || continue
+            head="$(gh pr view "$pr" --repo "$GITHUB_REPOSITORY" --json headRefName --jq .headRefName)"
+            title="$(gh pr view "$pr" --repo "$GITHUB_REPOSITORY" --json title --jq .title)"
+            if [[ "$head" != release-please--* ]] || [[ ! "$title" =~ ^chore\(.*\):[[:space:]]release[[:space:]] ]]; then
+              echo "::error::Refusing to auto-merge unexpected PR #$pr ($head / $title)"
+              exit 1
+            fi
+            if gh pr merge "$pr" --repo "$GITHUB_REPOSITORY" --squash --delete-branch; then
+              merged=true
+              echo "Merged Release Please PR #$pr."
+            else
+              echo "::warning::Release Please PR #$pr is not currently mergeable; leaving it open."
+            fi
+          done < <(jq -r '.[].number' <<<"$RELEASE_PRS")
+          echo "merged=$merged" >> "$GITHUB_OUTPUT"
+
+      - name: Publish merged release
+        id: publish
+        if: steps.auto-merge.outputs.merged == 'true'
+        uses: googleapis/release-please-action@v4
+        with:
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+
+  artifacts:
+    name: Release artifacts
+    needs: release-please
+    if: needs.release-please.outputs.release_created == 'true'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/artifacts.yml
+    with:
+      tag: ${{ needs.release-please.outputs.tag_name }}

@@ -1,0 +1,92 @@
+name: Release artifacts
+
+# Production servers have no compiler: each release carries a static x86_64 Linux build (musl), with
+# the built interface, deploy/ and the SHA-256, attached to the GitHub release. release.yml runs
+# this after Release Please publishes a release; it can also be run by hand for an existing tag.
+# deploy/release-deploy.sh installs it on a server (see DEPLOY-PROD.md).
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to build (for example v1.2.3)
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-artifacts-${{ inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and attach the release
+    runs-on: ubuntu-24.04
+    env:
+      TAG: ${{ inputs.tag }}
+      ASSET: kmerhosting-mcp-x86_64-linux.tar.gz
+      TARGET: x86_64-unknown-linux-musl
+    steps:
+      - name: Check the tag
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([.+-][0-9A-Za-z.+-]+)?$ ]] || { echo "::error::Not a release tag: $TAG"; exit 1; }
+
+      - name: Check out the release
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+
+      - name: Set up Rust (static musl target)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-unknown-linux-musl
+
+      - name: Install musl tools
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends musl-tools
+
+      - name: Build the static binary
+        working-directory: .
+        run: cargo build --release --locked --target "$TARGET"
+
+      - name: Check the binary (static, starts, answers)
+        run: |
+          set -Eeuo pipefail
+          bin="$PWD/target/$TARGET/release/kmerhosting-mcp"
+          file "$bin" | tee /dev/stderr | grep -Eq 'static(-pie)? linked'
+
+          MCP_HTTP_HOST=127.0.0.1 MCP_HTTP_PORT=18791 "$bin" > server.log 2>&1 &
+          pid=$!; trap 'kill "$pid"' EXIT
+          for _ in $(seq 1 100); do curl -fsS -o /dev/null http://127.0.0.1:18791/health && break; sleep 0.2; done
+          curl -fsS http://127.0.0.1:18791/health
+
+      - name: Show the server log
+        if: failure()
+        run: cat server.log || true
+
+      - name: Package
+        run: |
+          set -Eeuo pipefail
+          stage="$(mktemp -d)"
+          install -D -m 0755 "target/$TARGET/release/kmerhosting-mcp" "$stage/bin/kmerhosting-mcp"
+          cp -a deploy "$stage/deploy"
+          printf '%s\n' "$TAG" > "$stage/VERSION"
+          git rev-parse HEAD > "$stage/COMMIT"
+          tar -C "$stage" --owner=0 --group=0 --sort=name -czf "$ASSET" .
+          sha256sum "$ASSET" > "$ASSET.sha256"
+          cat "$ASSET.sha256"
+
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          # The archive first: servers wait for the .sha256, so they never take a half upload.
+          gh release upload "$TAG" "$ASSET" --clobber --repo "$GITHUB_REPOSITORY"
+          gh release upload "$TAG" "$ASSET.sha256" --clobber --repo "$GITHUB_REPOSITORY"
