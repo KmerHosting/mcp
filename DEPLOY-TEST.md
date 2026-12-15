@@ -30,7 +30,7 @@ on its command line, so `mcp.env` cannot point the tools at the production API.
 ## Requirements
 
 - DNS: `mcp-test.kmerhosting.com` points to this server.
-- Rust stable (1.85 or later). The `kmermcp` user of production (`useradd --system kmermcp` if
+- Rust stable (1.88 or later). The `kmermcp` user of production (`useradd --system kmermcp` if
   this server has none).
 
 ## Build

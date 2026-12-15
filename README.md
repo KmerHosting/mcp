@@ -1,102 +1,64 @@
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/logo-inline-white.png">
+  <img src=".github/assets/logo-inline-blue.png" alt="KmerHosting" height="56">
+</picture>
+
 # KmerHosting MCP Server
 
-Official Model Context Protocol server for the KmerHosting API, in Rust.
+**Let AI assistants manage your KmerHosting account, over the Model Context Protocol.**
 
-This is the Rust port of [KmerHosting/mcp](https://github.com/KmerHosting/mcp) 0.4.0: the same `kmerhosting-mcp` server, with the same transports (stdio and Streamable HTTP at `/mcp`), the same 42 tools (names, descriptions and input JSON schemas), the same tool results, the same OAuth discovery and proxy endpoints and the same environment variables, as a single native binary with no runtime to install. See [PORTING.md](PORTING.md) for the parity table.
+[![CI](https://github.com/KmerHosting/mcp-rust/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/KmerHosting/mcp-rust/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange.svg?logo=rust)](https://www.rust-lang.org)
+[![Ubuntu 24.04](https://img.shields.io/badge/CI-Ubuntu%2024.04-e95420.svg?logo=ubuntu&logoColor=white)](.github/workflows/ci.yml)
 
-It lets MCP-compatible AI clients inspect and manage the authenticated KmerHosting account through the KmerHosting API.
+[Development](docs/DEVELOPMENT.md) · [Porting notes](PORTING.md) · [Test deployment](DEPLOY-TEST.md)
 
-## Choose a connection method
+</div>
 
-| Method | Best for | Authentication |
-| --- | --- | --- |
-| Hosted OAuth | MCP clients with OAuth 2.1 support | Sign in to your KmerHosting account; no shared API key |
-| Local stdio | Local clients, development and controlled automation | A scoped KmerHosting API key stored in the client environment |
+---
 
-## Method 1 — Hosted OAuth
+42 tools for account, services, domains and DNS, email, hosting, LXC and KVM, over stdio or
+Streamable HTTP, as one native binary with no runtime to install.
 
-Connect an OAuth 2.1-compatible MCP client to:
+## Connect
+
+**Hosted, with OAuth** (no shared key): point an OAuth 2.1 MCP client at
 
 ```text
 https://mcp.kmerhosting.com/mcp
 ```
 
-The server publishes OAuth discovery and Dynamic Client Registration metadata. Your client redirects you to `https://dash.kmerhosting.com/oauth/authorize` for PKCE consent. Sign in, select only the scopes the client needs, and approve the request. Hosted clients do **not** need a shared `KMERHOSTING_API_KEY`.
+You approve the scopes on the KmerHosting dashboard.
 
-Use this method when the client supports hosted MCP servers and OAuth. Request `offline_access` only when the client genuinely needs refresh access.
+**Local, with stdio:**
 
-## Method 2 — Local stdio
-
-Build and install from the official GitHub repository (needs a Rust toolchain, 1.88 or newer):
-
-```bash
+```sh
 cargo install --locked --git https://github.com/KmerHosting/mcp-rust
 ```
-
-The installed executable is `kmerhosting-mcp` (in `~/.cargo/bin`). Put a scoped API key in the MCP client's protected environment, never in its configuration file or source control:
-
-```bash
-export KMERHOSTING_API_KEY='kh_live_...'
-```
-
-Configure the local MCP client to start the server:
 
 ```json
 {
   "mcpServers": {
     "kmerhosting": {
       "command": "kmerhosting-mcp",
-      "env": {
-        "KMERHOSTING_API_KEY": "kh_live_..."
-      }
+      "env": { "KMERHOSTING_API_KEY": "kh_live_..." }
     }
   }
 }
 ```
 
-Optional API URL override for staging:
+Destructive, credential and subscription tools ask for explicit confirmation, and dangerous
+scopes follow the key's IPv4 allowlist.
 
-```bash
-export KMERHOSTING_API_URL='https://api.kmerhosting.com'
-```
+## Self-host
 
-Keep stdout reserved for MCP protocol messages in stdio mode; diagnostics are written to stderr.
-
-## Hosted deployment (operators)
-
-The server uses stdio by default. Set these variables only when operating a Streamable HTTP deployment at `/mcp`:
-
-```bash
-MCP_HTTP_PORT=8791
-MCP_HTTP_HOST=127.0.0.1
-MCP_PUBLIC_URL=https://mcp.kmerhosting.com
-KMERHOSTING_OAUTH_BACKEND_URL=https://YOUR_PROJECT.supabase.co/functions/v1/dashboard-mcp-oauth
-```
-
-The systemd units, the auto-deploy timer and the Nginx site are in [deploy/](deploy/README.md). The OAuth backend is the Supabase Edge Function `dashboard-mcp-oauth`: Supabase stays the backend, and **the Supabase schema and Edge Functions remain in the KmerHosting Dashboard and API repositories** (this repository, like KmerHosting/mcp, has none); this repository only talks to them over HTTPS.
-
-[DEPLOY-TEST.md](DEPLOY-TEST.md) runs a test copy on `mcp-test.kmerhosting.com` against the read-only test API (`MCP_AUTHORIZE_URL` points OAuth to the test dashboard).
-
-## Tools
-
-The server exposes account details and API activity (including operation routes and source IPv4s), service, domain/DNS, email hosting, shared hosting, complete public LXC management, and KVM management tools. `kmerhosting_domains_search` checks availability and price of 1 to 20 domain names through the public search service (no scope needed, 20 searches per minute per IP; override the service with `KMERHOSTING_DOMAIN_SEARCH_URL`). Mutations accept an optional `idempotencyKey`. Destructive, credential, terminal and subscription-changing tools require explicit confirmation; dangerous API scopes are additionally restricted by the key's IPv4 allowlist.
-
-## Security
-
-The API key is read only from the environment and is never returned by a tool or written to logs. Use a secret manager or the MCP client's protected environment configuration. Never place the key in source control or a client-side application.
-
-## Development
-
-```bash
-cargo fmt --check
-cargo clippy --all-targets --all-features --locked -- -D warnings
-cargo test --locked
-cargo build --release --locked
-scripts/local-smoke.sh target/release/kmerhosting-mcp
-```
-
-`cargo test` includes the ported tests of the TypeScript server, and replays every case recorded from the TypeScript server (`tests/fixtures/typescript-golden.json`: 316 HTTP exchanges and 9 stdio sessions) against the binary. The remote integration test is opt-in; see [tests/INTEGRATION.md](tests/INTEGRATION.md).
+Set `MCP_HTTP_PORT`, `MCP_PUBLIC_URL` and `KMERHOSTING_OAUTH_BACKEND_URL` to serve `/mcp` over
+HTTP. `deploy/` holds the systemd units and the nginx site; [DEPLOY-TEST.md](DEPLOY-TEST.md)
+runs a test copy on `mcp-test.kmerhosting.com`.
 
 ## License
 
-KmerHosting MCP Server is free software under the [Apache License 2.0](LICENSE). KmerHosting trademarks are not granted by the license.
+[Apache License 2.0](LICENSE). KmerHosting trademarks are not granted by the license.
