@@ -135,12 +135,36 @@ nginx -t && systemctl reload nginx
 systemctl disable --now mcp.kmerhosting.com-rust && rm /etc/systemd/system/mcp.kmerhosting.com-rust.service && systemctl daemon-reload
 ```
 
-## Updates from GitHub releases (after the finish)
+## Updates from GitHub releases
 
 Each release that Release Please publishes gets a static build attached by GitHub Actions
 (`artifacts.yml`). The server only downloads it: no compiler, no checkout, no token (public
 repository). The timer checks every five minutes; a release whose health check fails is switched
 back at once and not retried.
+
+**Production today: the cutover layout.** Step 5 is not done yet. nginx sends the traffic to
+`mcp.kmerhosting.com-rust.service` on `127.0.0.1:28791`, the live binary is
+`/opt/mcp.kmerhosting.com-rust/bin/kmerhosting-mcp`, and the Bun unit `mcp.kmerhosting.com.service` (port 8791) still
+runs without traffic: leave it alone. `deploy/mcp.kmerhosting.com.release.env` targets this layout. No timer is
+enabled: each release is installed by hand, one service at a time (replace `vX.Y.Z` with the tag):
+
+```sh
+install -d -m 0700 /root/kh-release && cd /root/kh-release
+raw=https://raw.githubusercontent.com/KmerHosting/mcp-rust/vX.Y.Z/deploy
+curl -fsSLo release-deploy.sh "$raw/release-deploy.sh" && chmod 0700 release-deploy.sh
+curl -fsSLO "$raw/mcp.kmerhosting.com.release.env"
+cp -a /opt/mcp.kmerhosting.com-rust/bin/kmerhosting-mcp /opt/mcp.kmerhosting.com-rust/bin/kmerhosting-mcp.before-vX.Y.Z
+./release-deploy.sh /root/kh-release/mcp.kmerhosting.com.release.env vX.Y.Z
+```
+
+Then run the checks of `.github/smoke-checks.txt` (or the Smoke workflow). If one fails, put the
+`.before-vX.Y.Z` copy back and `systemctl restart mcp.kmerhosting.com-rust`. The script keeps its own `.previous`
+copy and the last three releases in `/var/lib/mcp.kmerhosting.com/releases`; the `.before-*` copies are only
+removed by hand.
+
+**After step 5**, set the three paths of the settings file back to the finished layout
+(`/opt/mcp.kmerhosting.com/bin/kmerhosting-mcp`, `mcp.kmerhosting.com.service`, `http://127.0.0.1:8791/health`). Then the
+updates can run from the timer:
 
 ```sh
 cd /opt/mcp.kmerhosting.com                         # the unpacked release (or a checkout) that holds deploy/

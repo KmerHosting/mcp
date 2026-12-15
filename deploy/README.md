@@ -1,5 +1,8 @@
 # Hosted MCP rollout
 
+> **Production today:** `mcp.kmerhosting.com-rust.service` on `127.0.0.1:28791`, updated from GitHub
+> releases as [DEPLOY-PROD.md](../DEPLOY-PROD.md) says. The steps below are the original first install.
+
 Run the database and Edge Function changes before starting the VPS service.
 
 ## Supabase
@@ -50,16 +53,12 @@ sudo certbot certonly --standalone -d mcp.kmerhosting.com
 sudo systemctl start nginx
 ```
 
-## Auto-deploy
+## Updates
 
-`mcp.kmerhosting.com.service` (checkout in `/opt/mcp.kmerhosting.com`, environment in `/etc/mcp.kmerhosting.com.env`) is updated by `mcp.kmerhosting.com-auto-deploy.timer` every two minutes: `/usr/local/sbin/mcp.kmerhosting.com-deploy` fast-forwards to `origin/main`, runs `cargo test` and `cargo build --release`, swaps `bin/kmerhosting-mcp` and restarts the service, then checks `/health`.
-
-```bash
-sudo install -o root -g root -m 0755 deploy/mcp.kmerhosting.com-deploy /usr/local/sbin/mcp.kmerhosting.com-deploy
-sudo install -o root -g root -m 0644 deploy/mcp.kmerhosting.com.service deploy/mcp.kmerhosting.com-auto-deploy.service deploy/mcp.kmerhosting.com-auto-deploy.timer /etc/systemd/system/
-sudo systemctl daemon-reload
-sudo systemctl enable --now mcp.kmerhosting.com-auto-deploy.timer
-```
+Production installs the static build of each GitHub release with `release-deploy.sh` and
+`mcp.kmerhosting.com.release.env` (see [DEPLOY-PROD.md](../DEPLOY-PROD.md)); the server needs no
+compiler. `mcp.kmerhosting.com-deploy` and its auto-deploy timer build `main` on the server: they
+belong to the Bun layout and are not enabled in production.
 
 ## Smoke test
 

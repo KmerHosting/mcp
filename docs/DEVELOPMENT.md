@@ -69,7 +69,7 @@ MCP_PUBLIC_URL=https://mcp.kmerhosting.com
 KMERHOSTING_OAUTH_BACKEND_URL=https://YOUR_PROJECT.supabase.co/functions/v1/dashboard-mcp-oauth
 ```
 
-The systemd units, the auto-deploy timer and the Nginx site are in [deploy/](../deploy/README.md). The OAuth backend is the Supabase Edge Function `dashboard-mcp-oauth`: Supabase stays the backend, and **the Supabase schema and Edge Functions remain in the KmerHosting Dashboard and API repositories** (this repository, like KmerHosting/mcp, has none); this repository only talks to them over HTTPS.
+The systemd units, the release settings and the Nginx site are in [deploy/](../deploy/README.md). Production runs the static build attached to each GitHub release (`mcp.kmerhosting.com-rust.service` on `127.0.0.1:28791` today); [DEPLOY-PROD.md](../DEPLOY-PROD.md) says how a release is installed and rolled back. The OAuth backend is the Supabase Edge Function `dashboard-mcp-oauth`: Supabase stays the backend, and **the Supabase schema and Edge Functions remain in the KmerHosting Dashboard and API repositories** (this repository, like KmerHosting/mcp, has none); this repository only talks to them over HTTPS.
 
 [DEPLOY-TEST.md](../DEPLOY-TEST.md) runs a test copy on `mcp-test.kmerhosting.com` against the read-only test API (`MCP_AUTHORIZE_URL` points OAuth to the test dashboard).
 
