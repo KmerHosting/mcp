@@ -1,0 +1,1082 @@
+[
+  {
+    "name": "kmerhosting_account_get",
+    "description": "Get the authenticated KmerHosting account.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {}
+    }
+  },
+  {
+    "name": "kmerhosting_account_api_usage",
+    "description": "List API request activity, including non-product operations and client IPv4 addresses.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {}
+    }
+  },
+  {
+    "name": "kmerhosting_services_list",
+    "description": "List all KmerHosting services owned by the authenticated account.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {}
+    }
+  },
+  {
+    "name": "kmerhosting_service_get",
+    "description": "Get details for one KmerHosting service.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Service UUID"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    }
+  },
+  {
+    "name": "kmerhosting_domains_list",
+    "description": "List domains owned by the authenticated KmerHosting account.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {}
+    }
+  },
+  {
+    "name": "kmerhosting_domain_get",
+    "description": "Get details for one owned domain.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Domain UUID"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    }
+  },
+  {
+    "name": "kmerhosting_domains_search",
+    "description": "Check availability and current price of 1 to 20 domain names. Public, read-only search: it needs no scope and does not register anything. Limited to 20 searches per minute per client IP.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "domains": {
+          "minItems": 1,
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 253
+          },
+          "description": "Domain names to check, for example example.com"
+        }
+      },
+      "required": [
+        "domains"
+      ]
+    }
+  },
+  {
+    "name": "kmerhosting_domain_dns_list",
+    "description": "List DNS records for an owned domain.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "domainId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Domain UUID"
+        }
+      },
+      "required": [
+        "domainId"
+      ]
+    }
+  },
+  {
+    "name": "kmerhosting_domain_dns_create",
+    "description": "Create a DNS record on an owned domain. The API validates the record.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "domainId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Domain UUID"
+        },
+        "record": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {},
+          "description": "DNS record object"
+        },
+        "idempotencyKey": {
+          "description": "Stable key to safely retry the same mutation",
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "domainId",
+        "record"
+      ]
+    }
+  },
+  {
+    "name": "kmerhosting_domain_dns_update",
+    "description": "Update a DNS record on an owned domain. The API validates the record.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "domainId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Domain UUID"
+        },
+        "recordId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "DNS record UUID"
+        },
+        "record": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {},
+          "description": "DNS record object"
+        },
+        "idempotencyKey": {
+          "description": "Stable key to safely retry the same mutation",
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "domainId",
+        "recordId",
+        "record"
+      ]
+    }
+  },
+  {
+    "name": "kmerhosting_domain_dns_delete",
+    "description": "Delete a DNS record. Requires confirm=true because this is destructive.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "domainId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Domain UUID"
+        },
+        "recordId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "DNS record UUID"
+        },
+        "confirm": {
+          "type": "boolean",
+          "const": true,
+          "description": "Explicit confirmation of DNS record deletion"
+        },
+        "idempotencyKey": {
+          "description": "Stable key to safely retry the same mutation",
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "domainId",
+        "recordId",
+        "confirm"
+      ]
+    }
+  },
+  {
+    "name": "kmerhosting_domain_auto_renew",
+    "description": "Enable or disable automatic renewal for an owned domain.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "domainId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Domain UUID"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "idempotencyKey": {
+          "description": "Stable key to safely retry the same mutation",
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "domainId",
+        "enabled"
+      ]
+    }
+  },
+  {
+    "name": "kmerhosting_domain_nameservers",
+    "description": "Replace the nameservers for an owned domain.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "domainId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Domain UUID"
+        },
+        "nameservers": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Nameservers to apply"
+        },
+        "idempotencyKey": {
+          "description": "Stable key to safely retry the same mutation",
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "domainId",
+        "nameservers"
+      ]
+    }
+  },
+  {
+    "name": "kmerhosting_email_services_list",
+    "description": "List owned KmerHosting email hosting services.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {}
+    }
+  },
+  {
+    "name": "kmerhosting_email_provision",
+    "description": "Provision an owned email hosting service.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "serviceId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Email service UUID"
+        },
+        "idempotencyKey": {
+          "description": "Stable key to safely retry the same mutation",
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "serviceId"
+      ]
+    }
+  },
+  {
+    "name": "kmerhosting_email_dns_sync",
+    "description": "Synchronize DNS for an owned email hosting service.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "serviceId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Email service UUID"
+        },
+        "idempotencyKey": {
+          "description": "Stable key to safely retry the same mutation",
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "serviceId"
+      ]
+    }
+  },
+  {
+    "name": "kmerhosting_hosting_services_list",
+    "description": "List owned KmerHosting shared-hosting services.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {}
+    }
+  },
+  {
+    "name": "kmerhosting_hosting_stats",
+    "description": "Get statistics for an owned shared-hosting service.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "serviceId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Hosting service UUID"
+        }
+      },
+      "required": [
+        "serviceId"
+      ]
+    }
+  },
+  {
+    "name": "kmerhosting_hosting_panel_access",
+    "description": "Create a short-lived access link for an owned hosting panel or file manager. For Free Hosting, successful access records activity and can automatically recover an inactivity-suspended service before its deletion deadline.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "serviceId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Hosting service UUID"
+        },
+        "target": {
+          "default": "panel",
+          "type": "string",
+          "enum": [
+            "panel",
+            "filemanager"
+          ]
+        },
+        "idempotencyKey": {
+          "description": "Stable key to safely retry the same mutation",
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "serviceId"
+      ]
+    }
+  },
+  {
+    "name": "kmerhosting_lxc_list",
+    "description": "List LXC instances owned by the authenticated KmerHosting account.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {}
+    }
+  },
+  {
+    "name": "kmerhosting_lxc_get",
+    "description": "Get details for one owned LXC instance.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "LXC instance UUID"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    }
+  },
+  {
+    "name": "kmerhosting_lxc_metrics",
+    "description": "Get metrics for an owned LXC instance for the last 24 hours.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "LXC instance UUID"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    }
+  },
+  {
+    "name": "kmerhosting_lxc_action",
+    "description": "Control an owned LXC instance. This can interrupt services and requires explicit confirmation for stop.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "start",
+            "restart",
+            "freeze",
+            "stop"
+          ]
+        },
+        "confirm": {
+          "type": "boolean",
+          "const": true
+        },
+        "idempotencyKey": {
+          "description": "Stable key to safely retry the same mutation",
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "id",
+        "action"
+      ]
+    }
+  },
+  {
+    "name": "kmerhosting_lxc_snapshots",
+    "description": "List or mutate an owned LXC snapshot. Delete and restore require confirm=true.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "list",
+            "create",
+            "delete",
+            "restore"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48
+        },
+        "confirm": {
+          "type": "boolean",
+          "const": true
+        },
+        "idempotencyKey": {
+          "description": "Stable key to safely retry the same mutation",
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "id",
+        "action"
+      ]
+    }
+  },
+  {
+    "name": "kmerhosting_lxc_password",
+    "description": "Change an LXC root password. Requires confirm=true and an API key restricted to the current IPv4.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "password": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 128
+        },
+        "confirm": {
+          "type": "boolean",
+          "const": true
+        },
+        "idempotencyKey": {
+          "description": "Stable key to safely retry the same mutation",
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "id",
+        "password",
+        "confirm"
+      ]
+    }
+  },
+  {
+    "name": "kmerhosting_lxc_reinstall",
+    "description": "Erase and reinstall an LXC instance. This destroys its data and requires confirm=true.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "distribution": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "confirm": {
+          "type": "boolean",
+          "const": true
+        },
+        "idempotencyKey": {
+          "description": "Stable key to safely retry the same mutation",
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "id",
+        "distribution",
+        "confirm"
+      ]
+    }
+  },
+  {
+    "name": "kmerhosting_lxc_terminal_ticket",
+    "description": "Create a 60-second LXC terminal ticket. Requires confirm=true and returns a short-lived secret.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "confirm": {
+          "type": "boolean",
+          "const": true
+        },
+        "idempotencyKey": {
+          "description": "Stable key to safely retry the same mutation",
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "id",
+        "confirm"
+      ]
+    }
+  },
+  {
+    "name": "kmerhosting_lxc_auto_renew",
+    "description": "Enable or disable LXC auto-renew. Disabling schedules cancellation and requires confirm=true.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "confirm": {
+          "type": "boolean",
+          "const": true
+        },
+        "idempotencyKey": {
+          "description": "Stable key to safely retry the same mutation",
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "id",
+        "enabled"
+      ]
+    }
+  },
+  {
+    "name": "kmerhosting_lxc_billing_period",
+    "description": "Change the LXC billing period. Requires confirm=true because it changes the subscription.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "billingMonths": {
+          "anyOf": [
+            {
+              "type": "number",
+              "const": 1
+            },
+            {
+              "type": "number",
+              "const": 3
+            },
+            {
+              "type": "number",
+              "const": 6
+            },
+            {
+              "type": "number",
+              "const": 12
+            }
+          ]
+        },
+        "confirm": {
+          "type": "boolean",
+          "const": true
+        },
+        "idempotencyKey": {
+          "description": "Stable key to safely retry the same mutation",
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "id",
+        "billingMonths",
+        "confirm"
+      ]
+    }
+  },
+  {
+    "name": "kmerhosting_kvm_list",
+    "description": "List owned KmerHosting KVM instances.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {}
+    }
+  },
+  {
+    "name": "kmerhosting_kvm_get",
+    "description": "Get details for one owned KVM instance.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "KVM instance UUID"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    }
+  },
+  {
+    "name": "kmerhosting_kvm_action",
+    "description": "Start, restart, stop, or shut down an owned KVM instance. stop and shutdown require confirm=true.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "serviceId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "VPS instance UUID"
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "start",
+            "stop",
+            "shutdown",
+            "restart"
+          ]
+        },
+        "confirm": {
+          "description": "Required for stop or shutdown",
+          "type": "boolean"
+        },
+        "idempotencyKey": {
+          "description": "Stable key to safely retry the same mutation",
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "serviceId",
+        "action"
+      ]
+    }
+  },
+  {
+    "name": "kmerhosting_kvm_auto_renew",
+    "description": "Enable or disable automatic renewal for an owned KVM instance.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "serviceId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "VPS instance UUID"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "idempotencyKey": {
+          "description": "Stable key to safely retry the same mutation",
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "serviceId",
+        "enabled"
+      ]
+    }
+  },
+  {
+    "name": "kmerhosting_kvm_password",
+    "description": "Reset a KVM root password. Requires explicit confirmation.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "serviceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "password": {
+          "type": "string",
+          "minLength": 8
+        },
+        "confirm": {
+          "type": "boolean",
+          "const": true
+        },
+        "idempotencyKey": {
+          "description": "Stable key to safely retry the same mutation",
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "serviceId",
+        "password",
+        "confirm"
+      ]
+    }
+  },
+  {
+    "name": "kmerhosting_kvm_renew",
+    "description": "Renew a KVM service for 1, 3, 6, or 12 months.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "serviceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "billingMonths": {
+          "anyOf": [
+            {
+              "type": "number",
+              "const": 1
+            },
+            {
+              "type": "number",
+              "const": 3
+            },
+            {
+              "type": "number",
+              "const": 6
+            },
+            {
+              "type": "number",
+              "const": 12
+            }
+          ]
+        },
+        "idempotencyKey": {
+          "description": "Stable key to safely retry the same mutation",
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "serviceId"
+      ]
+    }
+  },
+  {
+    "name": "kmerhosting_kvm_cancel",
+    "description": "Schedule KVM cancellation. Requires explicit confirmation.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "serviceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "confirm": {
+          "type": "boolean",
+          "const": true
+        },
+        "idempotencyKey": {
+          "description": "Stable key to safely retry the same mutation",
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "serviceId",
+        "confirm"
+      ]
+    }
+  },
+  {
+    "name": "kmerhosting_kvm_keep_service",
+    "description": "Revoke a scheduled KVM cancellation.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "serviceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "idempotencyKey": {
+          "description": "Stable key to safely retry the same mutation",
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "serviceId"
+      ]
+    }
+  },
+  {
+    "name": "kmerhosting_kvm_snapshots_list",
+    "description": "List snapshots for an owned KVM instance.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "serviceId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "VPS instance UUID"
+        }
+      },
+      "required": [
+        "serviceId"
+      ]
+    }
+  },
+  {
+    "name": "kmerhosting_kvm_snapshot_create",
+    "description": "Create a snapshot for an owned KVM instance.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "serviceId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "VPS instance UUID"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "idempotencyKey": {
+          "description": "Stable key to safely retry the same mutation",
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "serviceId",
+        "name"
+      ]
+    }
+  },
+  {
+    "name": "kmerhosting_kvm_snapshot_update",
+    "description": "Update the name or description of an owned KVM snapshot.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "serviceId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "VPS instance UUID"
+        },
+        "snapshotId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Snapshot ID"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "idempotencyKey": {
+          "description": "Stable key to safely retry the same mutation",
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "serviceId",
+        "snapshotId"
+      ]
+    }
+  },
+  {
+    "name": "kmerhosting_kvm_snapshot_delete",
+    "description": "Delete a KVM snapshot. Requires confirm=true because this is destructive.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "serviceId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "VPS instance UUID"
+        },
+        "snapshotId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Snapshot ID"
+        },
+        "confirm": {
+          "type": "boolean",
+          "const": true,
+          "description": "Explicit confirmation of snapshot deletion"
+        },
+        "idempotencyKey": {
+          "description": "Stable key to safely retry the same mutation",
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "serviceId",
+        "snapshotId",
+        "confirm"
+      ]
+    }
+  },
+  {
+    "name": "kmerhosting_kvm_snapshot_rollback",
+    "description": "Restore a KVM snapshot. Requires explicit confirmation.",
+    "inputSchema": {
+      "type": "object",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "properties": {
+        "serviceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "snapshotId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "confirm": {
+          "type": "boolean",
+          "const": true
+        },
+        "idempotencyKey": {
+          "description": "Stable key to safely retry the same mutation",
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "serviceId",
+        "snapshotId",
+        "confirm"
+      ]
+    }
+  }
+]

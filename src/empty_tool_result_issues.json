@@ -1,0 +1,143 @@
+[
+  {
+    "code": "invalid_union",
+    "errors": [
+      [
+        {
+          "expected": "string",
+          "code": "invalid_type",
+          "path": [
+            "text"
+          ],
+          "message": "Invalid input: expected string, received undefined"
+        }
+      ],
+      [
+        {
+          "code": "invalid_value",
+          "values": [
+            "image"
+          ],
+          "path": [
+            "type"
+          ],
+          "message": "Invalid input: expected \"image\""
+        },
+        {
+          "expected": "string",
+          "code": "invalid_type",
+          "path": [
+            "data"
+          ],
+          "message": "Invalid input: expected string, received undefined"
+        },
+        {
+          "expected": "string",
+          "code": "invalid_type",
+          "path": [
+            "mimeType"
+          ],
+          "message": "Invalid input: expected string, received undefined"
+        }
+      ],
+      [
+        {
+          "code": "invalid_value",
+          "values": [
+            "audio"
+          ],
+          "path": [
+            "type"
+          ],
+          "message": "Invalid input: expected \"audio\""
+        },
+        {
+          "expected": "string",
+          "code": "invalid_type",
+          "path": [
+            "data"
+          ],
+          "message": "Invalid input: expected string, received undefined"
+        },
+        {
+          "expected": "string",
+          "code": "invalid_type",
+          "path": [
+            "mimeType"
+          ],
+          "message": "Invalid input: expected string, received undefined"
+        }
+      ],
+      [
+        {
+          "expected": "string",
+          "code": "invalid_type",
+          "path": [
+            "name"
+          ],
+          "message": "Invalid input: expected string, received undefined"
+        },
+        {
+          "expected": "string",
+          "code": "invalid_type",
+          "path": [
+            "uri"
+          ],
+          "message": "Invalid input: expected string, received undefined"
+        },
+        {
+          "code": "invalid_value",
+          "values": [
+            "resource_link"
+          ],
+          "path": [
+            "type"
+          ],
+          "message": "Invalid input: expected \"resource_link\""
+        }
+      ],
+      [
+        {
+          "code": "invalid_value",
+          "values": [
+            "resource"
+          ],
+          "path": [
+            "type"
+          ],
+          "message": "Invalid input: expected \"resource\""
+        },
+        {
+          "code": "invalid_union",
+          "errors": [
+            [
+              {
+                "expected": "object",
+                "code": "invalid_type",
+                "path": [],
+                "message": "Invalid input: expected object, received undefined"
+              }
+            ],
+            [
+              {
+                "expected": "object",
+                "code": "invalid_type",
+                "path": [],
+                "message": "Invalid input: expected object, received undefined"
+              }
+            ]
+          ],
+          "path": [
+            "resource"
+          ],
+          "message": "Invalid input"
+        }
+      ]
+    ],
+    "path": [
+      "content",
+      0
+    ],
+    "message": "Invalid input"
+  }
+]
