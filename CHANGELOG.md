@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/KmerHosting/mcp-rust/compare/v0.6.0...v0.7.0) (2026-12-16)
+
+
+### Features
+
+* pending orders and failed recharges ([#5](https://github.com/KmerHosting/mcp-rust/issues/5)) ([6caabd8](https://github.com/KmerHosting/mcp-rust/commit/6caabd8d33dc2899eb8211dd214ce9c1b650ee29))
+
 ## [0.6.0](https://github.com/KmerHosting/mcp-rust/compare/v0.5.0...v0.6.0) (2026-12-15)
 
 
