@@ -14,7 +14,7 @@
 [![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange.svg?logo=rust)](https://www.rust-lang.org)
 [![Ubuntu 24.04](https://img.shields.io/badge/CI-Ubuntu%2024.04-e95420.svg?logo=ubuntu&logoColor=white)](.github/workflows/ci.yml)
 
-[Development](docs/DEVELOPMENT.md) · [Production](DEPLOY-PROD.md)
+[API reference](https://api.kmerhosting.com/docs) · [Development](docs/DEVELOPMENT.md) · [Production](DEPLOY-PROD.md)
 
 </div>
 
@@ -23,7 +23,8 @@
 45 tools for account, services, domains and DNS, email, hosting, LXC and KVM, over stdio or
 Streamable HTTP, as one native binary with no runtime to install. Three of them reach every
 operation of the API: `kmerhosting_operations_list`, `kmerhosting_operation_read` and
-`kmerhosting_operation_write`.
+`kmerhosting_operation_write`, pending orders and failed recharges included. The full list of
+operations, with their fields and scopes, is in the [API reference](https://api.kmerhosting.com/docs).
 
 ## Connect
 

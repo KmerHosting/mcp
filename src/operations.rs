@@ -206,6 +206,26 @@ mod tests {
     }
 
     #[test]
+    fn covers_pending_orders_and_failed_recharges() {
+        let reads = names(false);
+        let writes = names(true);
+        assert!(reads.contains(&"billing.orders.list") && reads.contains(&"billing.recharges.list"));
+        assert!(writes.contains(&"billing.orders.pay") && writes.contains(&"billing.recharges.abandon"));
+        let pay = find("billing.orders.pay").unwrap();
+        assert_eq!(confirmation(pay), Some("it is paid from the account credit"));
+        let (method, path, body) = request(pay, &json!({ "input": { "token": "t" } })).unwrap();
+        assert_eq!(
+            (method, path.as_str(), body),
+            (Method::POST, "/v1/billing/orders/pay", Some(json!({ "token": "t" })))
+        );
+        assert!(request(pay, &json!({})).is_err());
+        let retry = find("billing.recharges.create").unwrap();
+        let args = json!({ "input": { "amountUsd": 5, "gateway": "camerpay", "retryOf": ["r-1"] } });
+        let (_, _, body) = request(retry, &args).unwrap();
+        assert_eq!(body.unwrap()["retryOf"], json!(["r-1"]));
+    }
+
+    #[test]
     fn purchases_and_irreversible_changes_need_confirmation() {
         assert!(confirmation(find("hosting.services.purchase").unwrap()).is_some());
         assert!(confirmation(find("lxc.domains.delete").unwrap()).is_some());
