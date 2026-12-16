@@ -1728,6 +1728,20 @@
   ]
  },
  {
+  "name": "billing.recharges.list",
+  "id": "get_v1_billing_recharges",
+  "method": "GET",
+  "path": "/v1/billing/recharges",
+  "tag": "Billing",
+  "summary": "List credit recharges, with the failed ones that can be retried",
+  "scope": "billing:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
   "name": "billing.recharges.create",
   "id": "post_v1_billing_recharges",
   "method": "POST",
@@ -1764,6 +1778,65 @@
     "name": "paymentCurrency",
     "type": "string",
     "required": false
+   },
+   {
+    "name": "retryOf",
+    "type": "array",
+    "required": false
+   }
+  ]
+ },
+ {
+  "name": "billing.recharges.abandon",
+  "id": "post_v1_billing_recharges_abandon",
+  "method": "POST",
+  "path": "/v1/billing/recharges/abandon",
+  "tag": "Billing",
+  "summary": "Mark failed recharges as abandoned, so they are no longer offered for retry",
+  "scope": "billing:write",
+  "write": true,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": [
+   {
+    "name": "topupIds",
+    "type": "array",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "billing.orders.list",
+  "id": "get_v1_billing_orders",
+  "method": "GET",
+  "path": "/v1/billing/orders",
+  "tag": "Billing",
+  "summary": "List orders: pending orders with their payment link, and past purchases",
+  "scope": "billing:read",
+  "write": false,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "billing.orders.pay",
+  "id": "post_v1_billing_orders_pay",
+  "method": "POST",
+  "path": "/v1/billing/orders/pay",
+  "tag": "Billing",
+  "summary": "Pay a pending order from account credit",
+  "scope": "orders:write",
+  "write": true,
+  "public": false,
+  "params": [],
+  "query": [],
+  "fields": [
+   {
+    "name": "token",
+    "type": "string",
+    "required": true
    }
   ]
  },
