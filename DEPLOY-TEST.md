@@ -16,7 +16,7 @@ the test API first.
 
 | What | Where |
 | --- | --- |
-| Checkout | `/opt/kmerhosting-test/mcp-rust` |
+| Checkout | `/opt/kmerhosting-test/mcp` |
 | Binary | `/opt/kmerhosting-test/bin/kmerhosting-mcp` |
 | Settings | `/etc/kmerhosting-test/mcp.env` (mode 640, owner `root:kmermcp`) |
 | Unit | `kmerhosting-mcp-test.service` ([deploy/test/](deploy/test/kmerhosting-mcp-test.service)) |
@@ -36,8 +36,8 @@ on its command line, so `mcp.env` cannot point the tools at the production API.
 ## Build
 
 ```sh
-git clone https://github.com/KmerHosting/mcp /opt/kmerhosting-test/mcp-rust
-cd /opt/kmerhosting-test/mcp-rust
+git clone https://github.com/KmerHosting/mcp /opt/kmerhosting-test/mcp
+cd /opt/kmerhosting-test/mcp
 cargo build --release --locked
 install -D -m 0755 target/release/kmerhosting-mcp /opt/kmerhosting-test/bin/kmerhosting-mcp
 ```
@@ -77,7 +77,7 @@ Connect an MCP client to `https://mcp-test.kmerhosting.com/mcp`, either with an 
 ## Update
 
 ```sh
-cd /opt/kmerhosting-test/mcp-rust && git pull --ff-only
+cd /opt/kmerhosting-test/mcp && git pull --ff-only
 # then the Build section again, and:
 systemctl restart kmerhosting-mcp-test
 ```
