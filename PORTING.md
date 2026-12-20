@@ -57,7 +57,7 @@ The protocol surface used here is small (initialize, ping, tools/list, tools/cal
 | `.github/workflows/smoke.yml`, `.github/scripts/smoke.sh`, `.github/smoke-checks.txt` | same files | ported; the workflow runs on demand only until the Rust server is deployed (see notes) |
 | `deploy/` (two systemd units, auto-deploy service, timer and script, Nginx site, README) | same files | ported: same port 8791, domain, paths, users and environment files; `ExecStart` runs `bin/kmerhosting-mcp`, the deploy script runs `cargo test` and `cargo build --release` instead of Bun; Nginx unchanged |
 | `.env.example` | same | copied (placeholders only) |
-| install with `bun add --global github:KmerHosting/mcp` (bundled `dist/`) | `cargo install --locked --git https://github.com/KmerHosting/mcp-rust` | changed |
+| install with `bun add --global github:KmerHosting/mcp` (bundled `dist/`) | `cargo install --locked --git https://github.com/KmerHosting/mcp` | changed |
 
 ## The 2026-07-28 era
 
@@ -93,5 +93,5 @@ The revision was still a draft in the SDK used by the source, and no recorded cl
 - **Integration workflow target.** `integration.yml` checks the live `KH_INTEGRATION_MCP_URL` (default `https://mcp.kmerhosting.com/mcp`), which runs the TypeScript server until this port is deployed. It needs the same repository secrets as before (`KH_TEST_TOKEN_A`, `KH_TEST_TOKEN_B`, and optionally the service ids and revoked or expired tokens).
 - **Smoke workflow.** It runs on demand only while `mcp.kmerhosting.com` still runs the TypeScript server; once the Rust server is deployed, add back the schedule (`17 */6 * * *`), the push trigger and the 240 s wait, as in KmerHosting/mcp.
 - **Server toolchain.** The auto-deploy script now builds with cargo on the server, so the `kmermcp` user needs a Rust toolchain (1.88 or newer). The first release build there takes a few minutes. Building in CI and shipping the binary would avoid this; that was not set up, since the source deploys from a checkout too.
-- **Install from GitHub.** The TypeScript README installed the server with `bun add --global github:KmerHosting/mcp`. The Rust README uses `cargo install --git https://github.com/KmerHosting/mcp-rust` (adjust if the repository gets another name). No prebuilt binaries or crates.io package are published; if the repository is private, `cargo install --git` needs the user's GitHub credentials.
+- **Install from GitHub.** The TypeScript README installed the server with `bun add --global github:KmerHosting/mcp`. The Rust README uses `cargo install --git https://github.com/KmerHosting/mcp` (adjust if the repository gets another name). No prebuilt binaries or crates.io package are published; if the repository is private, `cargo install --git` needs the user's GitHub credentials.
 - **Body size.** The server accepts bodies up to 4 MiB, as the SDK does, while the Nginx site still limits them to 1 MiB (`client_max_body_size 1m`), unchanged from the source.

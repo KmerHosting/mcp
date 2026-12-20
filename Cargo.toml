@@ -6,7 +6,7 @@ rust-version = "1.88"
 publish = false
 license = "Apache-2.0"
 description = "Official KmerHosting MCP server for AI clients, over stdio and Streamable HTTP (Rust port of KmerHosting/mcp)."
-repository = "https://github.com/KmerHosting/mcp-rust"
+repository = "https://github.com/KmerHosting/mcp"
 
 [lib]
 name = "kmerhosting_mcp"
