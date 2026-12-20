@@ -1,6 +1,6 @@
 # Hosted MCP rollout
 
-> **Production today:** `mcp.kmerhosting.com-rust.service` on `127.0.0.1:28791`, updated from GitHub
+> **Production today:** `mcp.kmerhosting.com.service` on `127.0.0.1:28791`, updated from GitHub
 > releases as [DEPLOY-PROD.md](../DEPLOY-PROD.md) says. The steps below are the original first install.
 
 Run the database and Edge Function changes before starting the VPS service.
