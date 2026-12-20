@@ -26,7 +26,7 @@ Use this method when the client supports hosted MCP servers and OAuth. Request `
 Build and install from the official GitHub repository (needs a Rust toolchain, 1.88 or newer):
 
 ```bash
-cargo install --locked --git https://github.com/KmerHosting/mcp-rust
+cargo install --locked --git https://github.com/KmerHosting/mcp
 ```
 
 The installed executable is `kmerhosting-mcp` (in `~/.cargo/bin`). Put a scoped API key in the MCP client's protected environment, never in its configuration file or source control:

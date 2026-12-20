@@ -1,7 +1,7 @@
 # Test deployment: mcp-test.kmerhosting.com
 
 A copy of the MCP server on its own domain, next to production. Its tools call the
-**read-only test API** (`api-test.kmerhosting.com`, see api-rust's DEPLOY-TEST.md), so every
+**read-only test API** (`api-test.kmerhosting.com`, see api's DEPLOY-TEST.md), so every
 tool that reads works and every tool that would change something answers `read_only`. Deploy
 the test API first.
 
@@ -36,7 +36,7 @@ on its command line, so `mcp.env` cannot point the tools at the production API.
 ## Build
 
 ```sh
-git clone https://github.com/KmerHosting/mcp-rust /opt/kmerhosting-test/mcp-rust
+git clone https://github.com/KmerHosting/mcp /opt/kmerhosting-test/mcp-rust
 cd /opt/kmerhosting-test/mcp-rust
 cargo build --release --locked
 install -D -m 0755 target/release/kmerhosting-mcp /opt/kmerhosting-test/bin/kmerhosting-mcp
@@ -90,7 +90,7 @@ systemctl restart kmerhosting-mcp-test
 - API keys are the production ones; reads mark them as used and are recorded in API usage.
 - Reads return real customer data: test with your own account.
 
-No Supabase or Cloudflare setting is needed beyond dash-rust's DEPLOY-TEST.md.
+No Supabase or Cloudflare setting is needed beyond dash's DEPLOY-TEST.md.
 
 ## Remove
 

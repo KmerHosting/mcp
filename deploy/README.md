@@ -23,7 +23,7 @@ The service runs the Rust binary `bin/kmerhosting-mcp` built in the checkout; Bu
 ```bash
 sudo useradd --system --home /opt/kmerhosting-mcp --shell /usr/sbin/nologin kmermcp || true
 sudo install -d -o kmermcp -g kmermcp /opt/kmerhosting-mcp
-sudo -u kmermcp git clone https://github.com/KmerHosting/mcp-rust.git /opt/kmerhosting-mcp
+sudo -u kmermcp git clone https://github.com/KmerHosting/mcp.git /opt/kmerhosting-mcp
 cd /opt/kmerhosting-mcp
 sudo -u kmermcp cargo test --locked
 sudo -u kmermcp cargo build --release --locked

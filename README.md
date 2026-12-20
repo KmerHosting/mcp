@@ -9,7 +9,7 @@
 
 **Let AI assistants manage your KmerHosting account, over the Model Context Protocol.**
 
-[![CI](https://github.com/KmerHosting/mcp-rust/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/KmerHosting/mcp-rust/actions/workflows/ci.yml)
+[![CI](https://github.com/KmerHosting/mcp/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/KmerHosting/mcp/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Rust 1.88+](https://img.shields.io/badge/rust-1.88%2B-orange.svg?logo=rust)](https://www.rust-lang.org)
 [![Ubuntu 24.04](https://img.shields.io/badge/CI-Ubuntu%2024.04-e95420.svg?logo=ubuntu&logoColor=white)](.github/workflows/ci.yml)
@@ -39,7 +39,7 @@ You approve the scopes on the KmerHosting dashboard.
 **Local, with stdio:**
 
 ```sh
-cargo install --locked --git https://github.com/KmerHosting/mcp-rust
+cargo install --locked --git https://github.com/KmerHosting/mcp
 ```
 
 ```json

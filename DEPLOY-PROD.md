@@ -46,7 +46,7 @@ install -d -o "$svc_user" -g "$svc_user" /opt/mcp.kmerhosting.com-rust /opt/mcp.
 
 ```sh
 cd "$(mktemp -d)"
-base=https://github.com/KmerHosting/mcp-rust/releases/latest/download   # or .../releases/download/<tag>
+base=https://github.com/KmerHosting/mcp/releases/latest/download   # or .../releases/download/<tag>
 curl -fsSLO "$base/kmerhosting-mcp-x86_64-linux.tar.gz" && curl -fsSLO "$base/kmerhosting-mcp-x86_64-linux.tar.gz.sha256"
 sha256sum -c kmerhosting-mcp-x86_64-linux.tar.gz.sha256
 tar -xzf kmerhosting-mcp-x86_64-linux.tar.gz -C /opt/mcp.kmerhosting.com-rust    # bin/, deploy/, VERSION
@@ -56,7 +56,7 @@ tar -xzf kmerhosting-mcp-x86_64-linux.tar.gz -C /opt/mcp.kmerhosting.com-rust   
 
 ```sh
 # On host77:
-git clone https://github.com/KmerHosting/mcp-rust && cd mcp-rust
+git clone https://github.com/KmerHosting/mcp && cd mcp
 cargo test --locked --quiet && cargo build --release --locked
 scp target/release/kmerhosting-mcp root@PRODUCTION:/opt/mcp.kmerhosting.com-rust/bin/
 scp -r deploy root@PRODUCTION:/opt/mcp.kmerhosting.com-rust/
@@ -150,7 +150,7 @@ enabled: each release is installed by hand, one service at a time (replace `vX.Y
 
 ```sh
 install -d -m 0700 /root/kh-release && cd /root/kh-release
-raw=https://raw.githubusercontent.com/KmerHosting/mcp-rust/vX.Y.Z/deploy
+raw=https://raw.githubusercontent.com/KmerHosting/mcp/vX.Y.Z/deploy
 curl -fsSLo release-deploy.sh "$raw/release-deploy.sh" && chmod 0700 release-deploy.sh
 curl -fsSLO "$raw/mcp.kmerhosting.com.release.env"
 cp -a /opt/mcp.kmerhosting.com-rust/bin/kmerhosting-mcp /opt/mcp.kmerhosting.com-rust/bin/kmerhosting-mcp.before-vX.Y.Z
