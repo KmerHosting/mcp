@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.0](https://github.com/KmerHosting/mcp/compare/v0.7.0...v0.8.0) (2026-12-27)
+
+
+### Features
+
+* follow the API anti-abuse limits (231 operations) ([#11](https://github.com/KmerHosting/mcp/issues/11)) ([85cd0e0](https://github.com/KmerHosting/mcp/commit/85cd0e02eb03471c9ee022fe3b888d75e7239393))
+
 ## [0.7.0](https://github.com/KmerHosting/mcp/compare/v0.6.0...v0.7.0) (2026-12-16)
 
 
