@@ -7,7 +7,7 @@
 
 # KmerHosting MCP Server
 
-**Let AI assistants manage your KmerHosting account, over the Model Context Protocol.**
+**Let AI assistants work with your KmerHosting services, over the Model Context Protocol.**
 
 [![CI](https://github.com/KmerHosting/mcp/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/KmerHosting/mcp/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
@@ -20,9 +20,12 @@
 
 ---
 
+Manage your KmerHosting services from an AI assistant: domains, DNS, email, hosting, VPS, billing
+and support. Some actions stay in the Dashboard on purpose.
+
 45 tools for account, services, domains and DNS, email, hosting, LXC and KVM, over stdio or
 Streamable HTTP, as one native binary with no runtime to install. Three of them reach every
-operation of the API: `kmerhosting_operations_list`, `kmerhosting_operation_read` and
+operation of the API by name: `kmerhosting_operations_list`, `kmerhosting_operation_read` and
 `kmerhosting_operation_write`, pending orders and failed recharges included. The full list of
 operations, with their fields and scopes, is in the [API reference](https://api.kmerhosting.com/docs).
 
@@ -56,6 +59,18 @@ cargo install --locked --git https://github.com/KmerHosting/mcp
 Destructive, credential and subscription tools ask for explicit confirmation, and dangerous
 scopes follow the key's IPv4 allowlist. `kmerhosting_operation_write` needs `confirm: true` for
 anything paid from the account credit or that cannot be undone.
+
+## Limits
+
+The server follows the [API limits](https://github.com/KmerHosting/api#limits):
+
+- Free plans are ordered in the Dashboard, and free hosting and a Free VPS are read-only through the
+  API (`403 free_plan_dashboard_only`). Free hosting can still be upgraded, cancelled or kept.
+- Some operations are capped per account, for all its keys and tokens together: new services,
+  paid changes, recharges, support tickets and replies, DNS changes, reinstalls, password resets
+  and a few more. A capped call answers `429 operation_quota_exceeded`; retry after `Retry-After`.
+- Account security, refund requests, payouts, referral codes, partner activation and support
+  ratings stay in the Dashboard.
 
 ## Self-host
 

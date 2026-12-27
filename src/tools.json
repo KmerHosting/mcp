@@ -369,7 +369,7 @@
   },
   {
     "name": "kmerhosting_hosting_panel_access",
-    "description": "Create a short-lived access link for an owned hosting panel or file manager. For Free Hosting, successful access records activity and can automatically recover an inactivity-suspended service before its deletion deadline.",
+    "description": "Create a short-lived access link for an owned hosting panel or file manager. The panel of a Free Hosting service is opened from the Dashboard, not through the API.",
     "inputSchema": {
       "type": "object",
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -446,7 +446,7 @@
   },
   {
     "name": "kmerhosting_lxc_action",
-    "description": "Control an owned LXC instance. This can interrupt services and requires explicit confirmation for stop.",
+    "description": "Control an owned LXC instance. This can interrupt services and requires explicit confirmation for stop. A Free VPS is read-only through the API: manage it in the Dashboard.",
     "inputSchema": {
       "type": "object",
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -483,7 +483,7 @@
   },
   {
     "name": "kmerhosting_lxc_snapshots",
-    "description": "List or mutate an owned LXC snapshot. Delete and restore require confirm=true.",
+    "description": "List or mutate an owned LXC snapshot. Delete and restore require confirm=true. A Free VPS is read-only through the API: manage it in the Dashboard.",
     "inputSchema": {
       "type": "object",
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -525,7 +525,7 @@
   },
   {
     "name": "kmerhosting_lxc_password",
-    "description": "Change an LXC root password. Requires confirm=true and an API key restricted to the current IPv4.",
+    "description": "Change an LXC root password. Requires confirm=true and an API key restricted to the current IPv4. A Free VPS is read-only through the API: manage it in the Dashboard.",
     "inputSchema": {
       "type": "object",
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -559,7 +559,7 @@
   },
   {
     "name": "kmerhosting_lxc_reinstall",
-    "description": "Erase and reinstall an LXC instance. This destroys its data and requires confirm=true.",
+    "description": "Erase and reinstall an LXC instance. This destroys its data and requires confirm=true. A Free VPS is read-only through the API: manage it in the Dashboard.",
     "inputSchema": {
       "type": "object",
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -593,7 +593,7 @@
   },
   {
     "name": "kmerhosting_lxc_terminal_ticket",
-    "description": "Create a 60-second LXC terminal ticket. Requires confirm=true and returns a short-lived secret.",
+    "description": "Create a 60-second LXC terminal ticket. Requires confirm=true and returns a short-lived secret. A Free VPS is read-only through the API: manage it in the Dashboard.",
     "inputSchema": {
       "type": "object",
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1081,7 +1081,7 @@
   },
   {
     "name": "kmerhosting_operations_list",
-    "description": "List the KmerHosting API operations this server can run for the account: support tickets and notifications, billing documents, credit history, CamerPay or NotchPay recharges, renewals, domains and transfers, legacy domains, email hosting mailboxes, shared hosting, LXC domains, SSH keys, upgrades and storage, the partner, reseller and affiliate programs. Each entry gives the operation name, the tool that runs it (kmerhosting_operation_read or kmerhosting_operation_write), its scope, path parameters and fields.",
+    "description": "List the KmerHosting API operations this server can run for the account: support tickets and notifications, billing documents, credit history, CamerPay or NotchPay recharges, renewals, domains and transfers, legacy domains, email hosting mailboxes, shared hosting, LXC domains, SSH keys, usage, upgrades and storage, reseller orders, and partner and affiliate status. Each entry gives the operation name, the tool that runs it (kmerhosting_operation_read or kmerhosting_operation_write), its scope, path parameters and fields.",
     "inputSchema": {
       "type": "object",
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1147,6 +1147,7 @@
             "account.notification_emails",
             "account.offers",
             "account.lxc_offers",
+            "lxc.usage",
             "notifications.list",
             "referral.read",
             "support.tickets.list",
@@ -1243,7 +1244,7 @@
   },
   {
     "name": "kmerhosting_operation_write",
-    "description": "Run a KmerHosting API operation that changes the account: open or answer a ticket, start a CamerPay or NotchPay credit recharge (the answer holds the payment link the user opens to pay), buy or renew a service from account credit, manage domains, mailboxes, hosting, LXC domains and SSH keys, partner, reseller and affiliate settings. Operations paid from account credit or that cannot be undone need confirm=true: ask the user first. Purchases need the orders:write scope.",
+    "description": "Run a KmerHosting API operation that changes the account: open or answer a ticket, start a CamerPay or NotchPay credit recharge (the answer holds the payment link the user opens to pay), buy or renew a service from account credit, manage domains, mailboxes, hosting, LXC domains and SSH keys, reseller orders and pool VPS. Operations paid from account credit or that cannot be undone need confirm=true: ask the user first. Purchases need the orders:write scope. Ordering a free plan and most changes to free hosting or a Free VPS stay in the Dashboard (403 free_plan_dashboard_only), and some operations are capped per account (429 operation_quota_exceeded: wait for Retry-After).",
     "inputSchema": {
       "type": "object",
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -1283,12 +1284,9 @@
             "notifications.mark_all_read",
             "notifications.delete",
             "notifications.delete_many",
-            "referral.attach",
             "support.tickets.create",
             "support.tickets.reply",
             "support.tickets.close",
-            "support.tickets.rate",
-            "billing.refunds.create",
             "billing.renewals.auto_renew",
             "billing.recharges.create",
             "billing.recharges.abandon",
@@ -1361,7 +1359,6 @@
             "hosting.services.keep",
             "hosting.reseller.purchase",
             "hosting.reseller.renew",
-            "partner.activate",
             "reseller.orders.create",
             "reseller.orders.renew",
             "reseller.orders.auto_renew",
@@ -1375,7 +1372,6 @@
             "reseller.vps.domains.check",
             "reseller.vps.domains.update",
             "reseller.vps.domains.delete",
-            "affiliate.payouts.request",
             "lxc.domains.create",
             "lxc.domains.update",
             "lxc.domains.delete",
