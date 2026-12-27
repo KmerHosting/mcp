@@ -43,13 +43,7 @@ pub fn confirmation(op: &Value) -> Option<&'static str> {
         return Some("it is paid from the account credit");
     }
     let name = text(op, "name");
-    let irreversible = [
-        "affiliate:payouts:write",
-        "domains:transfer:write",
-        "lxc:reinstall",
-        "lxc:credentials:write",
-    ]
-    .contains(&text(op, "scope"))
+    let irreversible = ["domains:transfer:write", "lxc:reinstall", "lxc:credentials:write"].contains(&text(op, "scope"))
         || text(op, "method") == "DELETE"
         || ["delete", "cancel", "remove", "terminate", "reinstall", "password"]
             .iter()
@@ -223,6 +217,31 @@ mod tests {
         let args = json!({ "input": { "amountUsd": 5, "gateway": "camerpay", "retryOf": ["r-1"] } });
         let (_, _, body) = request(retry, &args).unwrap();
         assert_eq!(body.unwrap()["retryOf"], json!(["r-1"]));
+    }
+
+    #[test]
+    fn follows_the_231_operations_of_the_api() {
+        assert_eq!(OPERATIONS.len(), 231);
+        let reads = names(false);
+        let writes = names(true);
+        assert!(reads.contains(&"lxc.usage"));
+        let usage = find("lxc.usage").unwrap();
+        assert_eq!(request(usage, &json!({})).unwrap(), (Method::GET, "/v1/lxc/usage".into(), None));
+        // These stay in the Dashboard: referral codes, support ratings, refund requests, partner
+        // activation and payouts.
+        for gone in [
+            "referral.attach",
+            "support.tickets.rate",
+            "billing.refunds.create",
+            "partner.activate",
+            "affiliate.payouts.request",
+        ] {
+            assert!(find(gone).is_none() && !writes.contains(&gone) && !reads.contains(&gone), "{gone}");
+        }
+        // An LXC domain route takes a domain the customer owns, never a free KmerHosting subdomain.
+        let route = find("lxc.domains.create").unwrap();
+        let fields: Vec<&str> = route["fields"].as_array().unwrap().iter().map(|f| text(f, "name")).collect();
+        assert!(fields.contains(&"domain") && !fields.contains(&"free"));
     }
 
     #[test]
