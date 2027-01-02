@@ -220,8 +220,8 @@ mod tests {
     }
 
     #[test]
-    fn follows_the_231_operations_of_the_api() {
-        assert_eq!(OPERATIONS.len(), 231);
+    fn follows_the_240_operations_of_the_api() {
+        assert_eq!(OPERATIONS.len(), 240);
         let reads = names(false);
         let writes = names(true);
         assert!(reads.contains(&"lxc.usage"));
@@ -249,6 +249,10 @@ mod tests {
         assert!(confirmation(find("hosting.services.purchase").unwrap()).is_some());
         assert!(confirmation(find("lxc.domains.delete").unwrap()).is_some());
         assert!(confirmation(find("support.tickets.create").unwrap()).is_none());
+        for name in ["lxc.backups.restore", "lxc.backups.enable", "lxc.backups.disable"] {
+            assert!(confirmation(find(name).unwrap()).is_some(), "{name}");
+        }
+        assert!(confirmation(find("lxc.backups.run").unwrap()).is_none());
         let listed = list(&json!({ "tag": "billing" }));
         assert!(
             listed["operations"]

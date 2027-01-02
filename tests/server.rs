@@ -168,7 +168,7 @@ fn tool_arguments(name: &str) -> Value {
         }
         "kmerhosting_operation_read" => json!({"operation": "support.tickets.list", "input": {"status": "open"}}),
         "kmerhosting_operation_write" => {
-            json!({"operation": "support.tickets.create", "input": {"subject": "DNS", "message": "Hello"}})
+            json!({"operation": "support.tickets.create", "input": {"recipient": "support@kmerhosting.com", "subject": "DNS", "message": "Hello"}})
         }
         _ => json!({}),
     }

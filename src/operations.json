@@ -1477,6 +1477,16 @@
    {
     "name": "recipient",
     "type": "string",
+    "required": true
+   },
+   {
+    "name": "priority",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "serviceId",
+    "type": "string",
     "required": false
    },
    {
@@ -4355,6 +4365,161 @@
     "required": false
    }
   ]
+ },
+ {
+  "name": "lxc.backups.list",
+  "id": "get_v1_lxc_instances_serviceId_backups",
+  "method": "GET",
+  "path": "/v1/lxc/instances/{serviceId}/backups",
+  "tag": "LXC",
+  "summary": "Backups of the VPS, their state and the next backup you can ask for",
+  "scope": "lxc:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "lxc.backups.run",
+  "id": "post_v1_lxc_instances_serviceId_backups",
+  "method": "POST",
+  "path": "/v1/lxc/instances/{serviceId}/backups",
+  "tag": "LXC",
+  "summary": "Ask for a backup now, once a day",
+  "scope": "lxc:snapshots:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "lxc.backups.restore",
+  "id": "post_v1_lxc_instances_serviceId_backups_restore",
+  "method": "POST",
+  "path": "/v1/lxc/instances/{serviceId}/backups/restore",
+  "tag": "LXC",
+  "summary": "Put the files of a backup back on the VPS, in place of the current ones",
+  "scope": "lxc:reinstall",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": [
+   {
+    "name": "backupId",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "hostname",
+    "type": "string",
+    "required": true
+   }
+  ]
+ },
+ {
+  "name": "lxc.backups.quote",
+  "id": "get_v1_lxc_instances_serviceId_backups_option",
+  "method": "GET",
+  "path": "/v1/lxc/instances/{serviceId}/backups/option",
+  "tag": "LXC",
+  "summary": "Price of daily backups for the rest of the period and at the renewal",
+  "scope": "lxc:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "lxc.backups.enable",
+  "id": "post_v1_lxc_instances_serviceId_backups_option",
+  "method": "POST",
+  "path": "/v1/lxc/instances/{serviceId}/backups/option",
+  "tag": "LXC",
+  "summary": "Turn on daily backups, paid from the account credit",
+  "scope": "orders:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "lxc.backups.disable",
+  "id": "delete_v1_lxc_instances_serviceId_backups_option",
+  "method": "DELETE",
+  "path": "/v1/lxc/instances/{serviceId}/backups/option",
+  "tag": "LXC",
+  "summary": "Turn off daily backups at the end of the paid period",
+  "scope": "lxc:subscription:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "lxc.rescue.read",
+  "id": "get_v1_lxc_instances_serviceId_rescue",
+  "method": "GET",
+  "path": "/v1/lxc/instances/{serviceId}/rescue",
+  "tag": "LXC",
+  "summary": "Whether the VPS is in rescue mode, and until when",
+  "scope": "lxc:read",
+  "write": false,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "lxc.rescue.start",
+  "id": "post_v1_lxc_instances_serviceId_rescue",
+  "method": "POST",
+  "path": "/v1/lxc/instances/{serviceId}/rescue",
+  "tag": "LXC",
+  "summary": "Stop the VPS and start a temporary system with its disk, to repair it",
+  "scope": "lxc:power:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
+ },
+ {
+  "name": "lxc.rescue.leave",
+  "id": "delete_v1_lxc_instances_serviceId_rescue",
+  "method": "DELETE",
+  "path": "/v1/lxc/instances/{serviceId}/rescue",
+  "tag": "LXC",
+  "summary": "Leave rescue mode and start the VPS again",
+  "scope": "lxc:power:write",
+  "write": true,
+  "public": false,
+  "params": [
+   "serviceId"
+  ],
+  "query": [],
+  "fields": []
  },
  {
   "name": "lxc.ssh_keys.list",
