@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.0](https://github.com/KmerHosting/mcp/compare/v0.8.0...v0.9.0) (2027-01-02)
+
+
+### Features
+
+* LXC backups and rescue mode (240 operations) ([#14](https://github.com/KmerHosting/mcp/issues/14)) ([5036e89](https://github.com/KmerHosting/mcp/commit/5036e895e1ab86e4384f47b6cfe05cebd811b965))
+
 ## [0.8.0](https://github.com/KmerHosting/mcp/compare/v0.7.0...v0.8.0) (2026-12-27)
 
 
