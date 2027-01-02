@@ -1217,6 +1217,9 @@
             "lxc.domains.check",
             "lxc.upgrade.quote",
             "lxc.storage.quote",
+            "lxc.backups.list",
+            "lxc.backups.quote",
+            "lxc.rescue.read",
             "lxc.ssh_keys.list"
           ]
         },
@@ -1377,6 +1380,12 @@
             "lxc.domains.delete",
             "lxc.upgrade.purchase",
             "lxc.storage.purchase",
+            "lxc.backups.run",
+            "lxc.backups.restore",
+            "lxc.backups.enable",
+            "lxc.backups.disable",
+            "lxc.rescue.start",
+            "lxc.rescue.leave",
             "lxc.ssh_keys.add",
             "lxc.ssh_keys.remove"
           ]
